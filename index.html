@@ -20,6 +20,14 @@ header{background:#121d3b;color:white;padding:25px 0 34px;border-bottom:4px soli
 details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}summary{color:var(--blue);font-weight:700;font-size:.9rem}details .form-grid{margin-top:12px}.method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 23px}.method article h3{margin:0 0 5px}.method a{display:inline-block;margin-top:4px}.strategy-note{margin-top:3px;padding:8px 10px;background:#f5f7fc;border-radius:8px}.scenario-result{margin:11px 0;min-height:1.4em;font-size:.88rem}.foot{padding:0 0 27px;color:var(--muted)}
 @media(max-width:900px){.plan{grid-template-columns:1fr}.wrap{width:min(100% - 34px,1280px)}}
 @media(max-width:570px){.wrap{width:calc(100% - 22px)}.panel{padding:15px 12px}.uploads,.method{grid-template-columns:1fr}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{gap:5px}.metric{padding:8px}.section-head{flex-wrap:wrap}header .top{flex-wrap:wrap;margin-bottom:18px}.metric span{font-size:.74rem}}
+
+.funnel-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.funnel-actions button{font-size:.77rem;padding:5px 8px}
+.funnel-detail>td{background:#edf2fc;padding:8px 10px 12px}.funnel-panel{width:min(calc(100vw - 48px),1100px);padding:15px;background:white;border:1px solid var(--line);border-radius:8px}
+.funnel-panel h3{margin-bottom:8px}.funnel-panel label{max-width:510px;margin-bottom:10px}.funnel-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 20px;margin-top:12px}
+.funnel-group{background:#f7f9ff;border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}.funnel-group h4{margin:0 0 9px}.funnel-metric+.funnel-metric{margin-top:11px}
+.funnel-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px;margin-top:3px}.funnel-value{display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-size:.75rem}.funnel-value strong{color:var(--ink);white-space:nowrap}
+.funnel-track{height:5px;border-radius:4px;background:#e4e9f5;margin-top:4px;overflow:hidden}.funnel-track span{height:100%;display:block;background:var(--blue)}.funnel-track .own-bar{background:var(--teal)}
+@media(max-width:700px){.funnel-charts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -343,7 +351,7 @@ a=bw(aw(t.messages[0].data)[1][0].data);n=Pw({deps:[1],location:r[a].location,ty
 t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="array";return R(a)}var n=0;if(t.sheet){if(typeof t.sheet=="number")n=t.sheet;else n=e.SheetNames.indexOf(t.sheet);if(!e.SheetNames[n])throw new Error("Sheet not found: "+t.sheet+" : "+typeof t.sheet)}switch(t.bookType||"xlsb"){case"xml":;case"xlml":return Ek(Ug(e,t),t);case"slk":;case"sylk":return Ek(Ql.from_sheet(e.Sheets[e.SheetNames[n]],t,e),t);case"htm":;case"html":return Ek(Sb(e.Sheets[e.SheetNames[n]],t),t);case"txt":return Ck(Uk(e.Sheets[e.SheetNames[n]],t),t);case"csv":return Ek(Mk(e.Sheets[e.SheetNames[n]],t),t,"\ufeff");case"dif":return Ek(eo.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"dbf":return _k(ql.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"prn":return Ek(to.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"rtf":return Ek(Ko(e.Sheets[e.SheetNames[n]],t),t);case"eth":return Ek(ro.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"fods":return Ek(Hb(e,t),t);case"wk1":return _k(no.sheet_to_wk1(e.Sheets[e.SheetNames[n]],t),t);case"wk3":return _k(no.book_to_wk3(e,t),t);case"biff2":if(!t.biff)t.biff=2;case"biff3":if(!t.biff)t.biff=3;case"biff4":if(!t.biff)t.biff=4;return _k(kb(e,t),t);case"biff5":if(!t.biff)t.biff=5;case"biff8":;case"xla":;case"xls":if(!t.biff)t.biff=8;return yk(e,t);case"xlsx":;case"xlsm":;case"xlam":;case"xlsb":;case"numbers":;case"ods":return kk(e,t);default:throw new Error("Unrecognized bookType |"+t.bookType+"|");}}function Ok(e){if(e.bookType)return;var r={xls:"biff8",htm:"html",slk:"sylk",socialcalc:"eth",Sh33tJS:"WTF"};var t=e.file.slice(e.file.lastIndexOf(".")).toLowerCase();if(t.match(/^\.[a-z]+$/))e.bookType=t.slice(1);e.bookType=r[e.bookType]||e.bookType}function Ik(e,r,t){var a=t||{};a.type="file";a.file=r;Ok(a);return xk(e,a)}function Rk(e,r,t){var a=t||{};a.type="file";a.file=r;Ok(a);return Sk(e,a)}function Nk(e,r,t,a){var n=t||{};n.type="file";n.file=e;Ok(n);n.type="buffer";var i=a;if(!(i instanceof Function))i=t;return er.writeFile(e,xk(r,n),i)}function Fk(e,r,t,a,n,i,s){var f=Wa(t);var l=s.defval,o=s.raw||!Object.prototype.hasOwnProperty.call(s,"raw");var c=true,h=e["!data"]!=null;var u=n===1?[]:{};if(n!==1){if(Object.defineProperty)try{Object.defineProperty(u,"__rowNum__",{value:t,enumerable:false})}catch(d){u.__rowNum__=t}else u.__rowNum__=t}if(!h||e["!data"][t])for(var v=r.s.c;v<=r.e.c;++v){var p=h?(e["!data"][t]||[])[v]:e[a[v]+f];if(p==null||p.t===undefined){if(l===undefined)continue;if(i[v]!=null){u[i[v]]=l}continue}var m=p.v;switch(p.t){case"z":if(m==null)break;continue;case"e":m=m==0?null:void 0;break;case"s":;case"b":;case"n":if(!p.z||!Le(p.z))break;m=vr(m);if(typeof m=="number")break;case"d":if(!(s&&(s.UTC||s.raw===false)))m=Fr(new Date(m));break;default:throw new Error("unrecognized type "+p.t);}if(i[v]!=null){if(m==null){if(p.t=="e"&&m===null)u[i[v]]=null;else if(l!==undefined)u[i[v]]=l;else if(o&&m===null)u[i[v]]=null;else continue}else{u[i[v]]=(p.t==="n"&&typeof s.rawNumbers==="boolean"?s.rawNumbers:o)?m:tn(p,m,s)}if(m!=null)c=false}}return{row:u,isempty:c}}function Dk(e,r){if(e==null||e["!ref"]==null)return[];var t={t:"n",v:0},a=0,n=1,i=[],s=0,f="";var l={s:{r:0,c:0},e:{r:0,c:0}};var o=r||{};var c=o.range!=null?o.range:e["!ref"];if(o.header===1)a=1;else if(o.header==="A")a=2;else if(Array.isArray(o.header))a=3;else if(o.header==null)a=0;switch(typeof c){case"string":l=en(c);break;case"number":l=en(e["!ref"]);l.s.r=c;break;default:l=c;}if(a>0)n=0;var h=Wa(l.s.r);var u=[];var d=[];var v=0,p=0;var m=e["!data"]!=null;var g=l.s.r,b=0;var w={};if(m&&!e["!data"][g])e["!data"][g]=[];var k=o.skipHidden&&e["!cols"]||[];var A=o.skipHidden&&e["!rows"]||[];for(b=l.s.c;b<=l.e.c;++b){if((k[b]||{}).hidden)continue;u[b]=$a(b);t=m?e["!data"][g][b]:e[u[b]+h];switch(a){case 1:i[b]=b-l.s.c;break;case 2:i[b]=u[b];break;case 3:i[b]=o.header[b-l.s.c];break;default:if(t==null)t={w:"__EMPTY",t:"s"};f=s=tn(t,null,o);p=w[s]||0;if(!p)w[s]=1;else{do{f=s+"_"+p++}while(w[f]);w[s]=p;w[f]=1}i[b]=f;}}for(g=l.s.r+n;g<=l.e.r;++g){if((A[g]||{}).hidden)continue;var T=Fk(e,l,g,u,a,i,o);if(T.isempty===false||(a===1?o.blankrows!==false:!!o.blankrows))d[v++]=T.row}d.length=v;return d}var Pk=/"/g;function Lk(e,r,t,a,n,i,s,f,l){var o=true;var c=[],h="",u=Wa(t);var d=e["!data"]!=null;var v=d&&e["!data"][t]||[];for(var p=r.s.c;p<=r.e.c;++p){if(!a[p])continue;var m=d?v[p]:e[a[p]+u];if(m==null)h="";else if(m.v!=null){o=false;h=""+(l.rawNumbers&&m.t=="n"?m.v:tn(m,null,l));for(var g=0,b=0;g!==h.length;++g)if((b=h.charCodeAt(g))===n||b===i||b===34||l.forceQuotes){h='"'+h.replace(Pk,'""')+'"';break}if(h=="ID"&&f==0&&c.length==0)h='"ID"'}else if(m.f!=null&&!m.F){o=false;h="="+m.f;if(h.indexOf(",")>=0)h='"'+h.replace(Pk,'""')+'"'}else h="";c.push(h)}if(l.strip)while(c[c.length-1]==="")--c.length;if(l.blankrows===false&&o)return null;return c.join(s)}function Mk(e,r){var t=[];var a=r==null?{}:r;if(e==null||e["!ref"]==null)return"";var n=en(e["!ref"]);var i=a.FS!==undefined?a.FS:",",s=i.charCodeAt(0);var f=a.RS!==undefined?a.RS:"\n",l=f.charCodeAt(0);var o="",c=[];var h=a.skipHidden&&e["!cols"]||[];var u=a.skipHidden&&e["!rows"]||[];for(var d=n.s.c;d<=n.e.c;++d)if(!(h[d]||{}).hidden)c[d]=$a(d);var v=0;for(var p=n.s.r;p<=n.e.r;++p){if((u[p]||{}).hidden)continue;o=Lk(e,n,p,c,s,l,i,v,a);if(o==null){continue}if(o||a.blankrows!==false)t.push((v++?f:"")+o)}return t.join("")}function Uk(e,r){if(!r)r={};r.FS="\t";r.RS="\n";var t=Mk(e,r);if(typeof a=="undefined"||r.type=="string")return t;var n=a.utils.encode(1200,t,"str");return String.fromCharCode(255)+String.fromCharCode(254)+n}function Bk(e,r){var t="",a,n="";if(e==null||e["!ref"]==null)return[];var i=en(e["!ref"]),s="",f=[],l;var o=[];var c=e["!data"]!=null;for(l=i.s.c;l<=i.e.c;++l)f[l]=$a(l);for(var h=i.s.r;h<=i.e.r;++h){s=Wa(h);for(l=i.s.c;l<=i.e.c;++l){t=f[l]+s;a=c?(e["!data"][h]||[])[l]:e[t];n="";if(a===undefined)continue;else if(a.F!=null){t=a.F;if(!a.f)continue;n=a.f;if(t.indexOf(":")==-1)t=t+":"+t}if(a.f!=null)n=a.f;else if(r&&r.values===false)continue;else if(a.t=="z")continue;else if(a.t=="n"&&a.v!=null)n=""+a.v;else if(a.t=="b")n=a.v?"TRUE":"FALSE";else if(a.w!==undefined)n="'"+a.w;else if(a.v===undefined)continue;else if(a.t=="s")n="'"+a.v;else n=""+a.v;o[o.length]=t+"="+n}}return o}function Wk(e,r,t){var a=t||{};var n=e?e["!data"]!=null:a.dense;if(b!=null&&n==null)n=b;var i=+!a.skipHeader;var s=e||{};if(!e&&n)s["!data"]=[];var f=0,l=0;if(s&&a.origin!=null){if(typeof a.origin=="number")f=a.origin;else{var o=typeof a.origin=="string"?Ka(a.origin):a.origin;f=o.r;l=o.c}}var c={s:{c:0,r:0},e:{c:l,r:f+r.length-1+i}};if(s["!ref"]){var h=en(s["!ref"]);c.e.c=Math.max(c.e.c,h.e.c);c.e.r=Math.max(c.e.r,h.e.r);if(f==-1){f=h.e.r+1;c.e.r=f+r.length-1+i}}else{if(f==-1){f=0;c.e.r=r.length-1+i}}var u=a.header||[],d=0;var v=[];r.forEach(function(e,r){if(n&&!s["!data"][f+r+i])s["!data"][f+r+i]=[];if(n)v=s["!data"][f+r+i];ir(e).forEach(function(t){if((d=u.indexOf(t))==-1)u[d=u.length]=t;var o=e[t];var c="z";var h="";var p=n?"":$a(l+d)+Wa(f+r+i);var m=n?v[l+d]:s[p];if(o&&typeof o==="object"&&!(o instanceof Date)){if(n)v[l+d]=o;else s[p]=o}else{if(typeof o=="number")c="n";else if(typeof o=="boolean")c="b";else if(typeof o=="string")c="s";else if(o instanceof Date){c="d";if(!a.UTC)o=Dr(o);if(!a.cellDates){c="n";o=dr(o)}h=m!=null&&m.z&&Le(m.z)?m.z:a.dateNF||q[14]}else if(o===null&&a.nullError){c="e";o=0}if(!m){if(!n)s[p]=m={t:c,v:o};else v[l+d]=m={t:c,v:o}}else{m.t=c;m.v=o;delete m.w;delete m.R;if(h)m.z=h}if(h)m.z=h}})});c.e.c=Math.max(c.e.c,l+u.length-1);var p=Wa(f);if(n&&!s["!data"][f])s["!data"][f]=[];if(i)for(d=0;d<u.length;++d){if(n)s["!data"][f][d+l]={t:"s",v:u[d]};else s[$a(d+l)+p]={t:"s",v:u[d]}}s["!ref"]=Ja(c);return s}function zk(e,r){return Wk(null,e,r)}function Hk(e,r,t){if(typeof r=="string"){if(e["!data"]!=null){var a=Ka(r);if(!e["!data"][a.r])e["!data"][a.r]=[];return e["!data"][a.r][a.c]||(e["!data"][a.r][a.c]={t:"z"})}return e[r]||(e[r]={t:"z"})}if(typeof r!="number")return Hk(e,Ya(r));return Hk(e,$a(t||0)+Wa(r))}function Vk(e,r){if(typeof r=="number"){if(r>=0&&e.SheetNames.length>r)return r;throw new Error("Cannot find sheet # "+r)}else if(typeof r=="string"){var t=e.SheetNames.indexOf(r);if(t>-1)return t;throw new Error("Cannot find sheet name |"+r+"|")}else throw new Error("Cannot find sheet |"+r+"|")}function $k(e,r){var t={SheetNames:[],Sheets:{}};if(e)Xk(t,e,r||"Sheet1");return t}function Xk(e,r,t,a){var n=1;if(!t)for(;n<=65535;++n,t=undefined)if(e.SheetNames.indexOf(t="Sheet"+n)==-1)break;if(!t||e.SheetNames.length>=65535)throw new Error("Too many worksheets");if(a&&e.SheetNames.indexOf(t)>=0&&t.length<32){var i=t.match(/\d+$/);n=i&&+i[0]||0;var s=i&&t.slice(0,i.index)||t;for(++n;n<=65535;++n)if(e.SheetNames.indexOf(t=s+n)==-1)break}Fm(t);if(e.SheetNames.indexOf(t)>=0)throw new Error("Worksheet with name |"+t+"| already exists!");e.SheetNames.push(t);e.Sheets[t]=r;return t}function Gk(e,r,t){if(!e.Workbook)e.Workbook={};if(!e.Workbook.Sheets)e.Workbook.Sheets=[];var a=Vk(e,r);if(!e.Workbook.Sheets[a])e.Workbook.Sheets[a]={};switch(t){case 0:;case 1:;case 2:break;default:throw new Error("Bad sheet visibility setting "+t);}e.Workbook.Sheets[a].Hidden=t}function jk(e,r){e.z=r;return e}function Kk(e,r,t){if(!r){delete e.l}else{e.l={Target:r};if(t)e.l.Tooltip=t}return e}function Yk(e,r,t){return Kk(e,"#"+r,t)}function Zk(e,r,t){if(!e.c)e.c=[];e.c.push({t:r,a:t||"SheetJS"})}function Jk(e,r,t,a){var n=typeof r!="string"?r:en(r);var i=typeof r=="string"?r:Ja(r);for(var s=n.s.r;s<=n.e.r;++s)for(var f=n.s.c;f<=n.e.c;++f){var l=Hk(e,s,f);l.t="n";l.F=i;delete l.v;if(s==n.s.r&&f==n.s.c){l.f=t;if(a)l.D=true}}var o=Za(e["!ref"]);if(o.s.r>n.s.r)o.s.r=n.s.r;if(o.s.c>n.s.c)o.s.c=n.s.c;if(o.e.r<n.e.r)o.e.r=n.e.r;if(o.e.c<n.e.c)o.e.c=n.e.c;e["!ref"]=Ja(o);return e}var qk={encode_col:$a,encode_row:Wa,encode_cell:Ya,encode_range:Ja,decode_col:Va,decode_row:Ba,split_cell:ja,decode_cell:Ka,decode_range:Za,format_cell:tn,sheet_new:nn,sheet_add_aoa:sn,sheet_add_json:Wk,sheet_add_dom:xb,aoa_to_sheet:fn,json_to_sheet:zk,table_to_sheet:Ob,table_to_book:Ib,sheet_to_csv:Mk,sheet_to_txt:Uk,sheet_to_json:Dk,sheet_to_html:Sb,sheet_to_formulae:Bk,sheet_to_row_object_array:Dk,sheet_get_cell:Hk,book_new:$k,book_append_sheet:Xk,book_set_sheet_visibility:Gk,cell_set_number_format:jk,cell_set_hyperlink:Kk,cell_set_internal_link:Yk,cell_add_comment:Zk,sheet_set_array_formula:Jk,consts:{SHEET_VISIBLE:0,SHEET_HIDDEN:1,SHEET_VERY_HIDDEN:2}};var Qk;function eA(e){Qk=e}function rA(e,r){var t=Qk();var a=r==null?{}:r;if(e==null||e["!ref"]==null){t.push(null);return t}var n=en(e["!ref"]);var i=a.FS!==undefined?a.FS:",",s=i.charCodeAt(0);var f=a.RS!==undefined?a.RS:"\n",l=f.charCodeAt(0);var o="",c=[];var h=a.skipHidden&&e["!cols"]||[];var u=a.skipHidden&&e["!rows"]||[];for(var d=n.s.c;d<=n.e.c;++d)if(!(h[d]||{}).hidden)c[d]=$a(d);var v=n.s.r;var p=false,m=0;t._read=function(){if(!p){p=true;return t.push("\ufeff")}while(v<=n.e.r){++v;if((u[v-1]||{}).hidden)continue;o=Lk(e,n,v-1,c,s,l,i,m,a);if(o!=null){if(o||a.blankrows!==false)return t.push((m++?f:"")+o)}}return t.push(null)};return t}function tA(e,r){var t=Qk();var a=r||{};var n=a.header!=null?a.header:yb;var i=a.footer!=null?a.footer:Eb;t.push(n);var s=Za(e["!ref"]);t.push(_b(e,s,a));var f=s.s.r;var l=false;t._read=function(){if(f>s.e.r){if(!l){l=true;t.push("</table>"+i)}return t.push(null)}while(f<=s.e.r){t.push(Tb(e,s,f,a));++f;break}};return t}function aA(e,r){var t=Qk({objectMode:true});if(e==null||e["!ref"]==null){t.push(null);return t}var a={t:"n",v:0},n=0,i=1,s=[],f=0,l="";var o={s:{r:0,c:0},e:{r:0,c:0}};var c=r||{};var h=c.range!=null?c.range:e["!ref"];if(c.header===1)n=1;else if(c.header==="A")n=2;else if(Array.isArray(c.header))n=3;switch(typeof h){case"string":o=en(h);break;case"number":o=en(e["!ref"]);o.s.r=h;break;default:o=h;}if(n>0)i=0;var u=Wa(o.s.r);var d=[];var v=0;var p=e["!data"]!=null;var m=o.s.r,g=0;var b={};if(p&&!e["!data"][m])e["!data"][m]=[];var w=c.skipHidden&&e["!cols"]||[];var k=c.skipHidden&&e["!rows"]||[];for(g=o.s.c;g<=o.e.c;++g){if((w[g]||{}).hidden)continue;d[g]=$a(g);a=p?e["!data"][m][g]:e[d[g]+u];switch(n){case 1:s[g]=g-o.s.c;break;case 2:s[g]=d[g];break;case 3:s[g]=c.header[g-o.s.c];break;default:if(a==null)a={w:"__EMPTY",t:"s"};l=f=tn(a,null,c);v=b[f]||0;if(!v)b[f]=1;else{do{l=f+"_"+v++}while(b[l]);b[f]=v;b[l]=1}s[g]=l;}}m=o.s.r+i;t._read=function(){while(m<=o.e.r){if((k[m-1]||{}).hidden)continue;var r=Fk(e,o,m,d,n,s,c);++m;if(r.isempty===false||(n===1?c.blankrows!==false:!!c.blankrows)){t.push(r.row);return}}return t.push(null)};return t}function nA(e,r){var t=Qk();var a=r==null?{}:r;var n=+a.stride||10;if(!e.SSF)e.SSF=Ar(q);if(e.SSF){$e();Ve(e.SSF);a.revssf=lr(e.SSF);a.revssf[e.SSF[65535]]=0;a.ssf=e.SSF;a.cellXfs=[];Tv(a.cellXfs,{},{revssf:{General:0}})}e.SheetNames.forEach(function(r){var t=e.Sheets[r];if(!t||!t["!ref"])return;var n=Za(t["!ref"]);var i=t["!data"]!=null;var s=i?t["!data"]:[];var f={r:0,c:0};for(var l=n.s.r;l<=n.e.r;++l){f.r=l;if(i&&!s[l])continue;for(var o=n.s.c;o<=n.e.c;++o){f.c=o;var c=i?s[l][o]:t[$a(o)+Wa(l)];if(!c)continue;if(c.t=="d"&&c.z==null){c=Ar(c);c.z=q[14]}void Tv(a.cellXfs,c,a)}}});var i=xg(e,a);var s=0,f=0,l=e.Sheets[e.SheetNames[f]],o=en(l),c=-1,h=false;var u=[],d=0,v=false,p=[],m={r:0,c:0};t._read=function(){switch(s){case 0:{s=1;t.push(at);t.push("<Workbook"+Ut({xmlns:Gt.ss,"xmlns:o":Gt.o,"xmlns:x":Gt.x,"xmlns:ss":Gt.ss,"xmlns:dt":Gt.dt,"xmlns:html":Gt.html})+">")}break;case 1:{s=2;t.push(_g(e,a));t.push(Sg(e,a))}break;case 2:{s=3;t.push(i);t.push(Ig(e,a))}break;case 3:{h=false;if(f>=e.SheetNames.length){s=-1;t.push("");break}t.push("<Worksheet"+Ut({"ss:Name":bt(e.SheetNames[f])})+">");l=e.Sheets[e.SheetNames[f]];if(!l){t.push("</Worksheet>");return void++f}var r=Rg(l,a,f,e);if(r.length)t.push("<Names>"+r+"</Names>");if(!l["!ref"])return s=5;o=en(l["!ref"]);c=o.s.r;s=4}break;case 4:{if(c<0||c>o.e.r){if(h)t.push("</Table>");return void(s=5)}if(c<=o.s.r){if(l["!cols"])l["!cols"].forEach(function(e,r){oc(e);var a=!!e.width;var n=kv(r,e);var i={"ss:Index":r+1};if(a)i["ss:Width"]=nc(n.width);if(e.hidden)i["ss:Hidden"]="1";if(!h){h=true;t.push("<Table>")}t.push(Bt("Column",null,i))});v=l["!data"]!=null;if(v)p=l["!data"];m.r=m.c=0}for(var g=0;c<=o.e.r&&g<n;++c,++g){var b=[Pg(c,(l["!rows"]||[])[c])];m.r=c;if(!(v&&!p[c]))for(var w=o.s.c;w<=o.e.c;++w){m.c=w;var k=false;for(d=0;d!=u.length;++d){if(u[d].s.c>w)continue;if(u[d].s.r>c)continue;if(u[d].e.c<w)continue;if(u[d].e.r<c)continue;if(u[d].s.c!=w||u[d].s.r!=c)k=true;break}if(k)continue;var A=$a(w)+Wa(c),T=v?p[c][w]:l[A];b.push(Dg(T,A,l,a,f,e,m))}b.push("</Row>");if(!h){h=true;t.push("<Table>")}t.push(b.join(""))}}break;case 5:{t.push(Ng(l,a,f,e));if(l&&l["!autofilter"])t.push('<AutoFilter x:Range="'+nu(qa(l["!autofilter"].ref),{r:0,c:0})+'" xmlns="urn:schemas-microsoft-com:office:excel"></AutoFilter>');t.push("</Worksheet>");f++;c=-1;return void(s=3)};case-1:{s=-2;t.push("</Workbook>")}break;case-2:t.push(null);break;}};return t}var iA={to_json:aA,to_html:tA,to_csv:rA,to_xlml:nA,set_readable:eA};if(typeof Kg!=="undefined")e.parse_xlscfb=Kg;e.parse_zip=nk;e.read=mk;e.readFile=gk;e.readFileSync=gk;e.write=xk;e.writeFile=Ik;e.writeFileSync=Ik;e.writeFileAsync=Nk;e.utils=qk;e.writeXLSX=Sk;e.writeFileXLSX=Rk;e.set_fs=rr;e.set_cptable=g;e.SSF=Xe;if(typeof iA!=="undefined")e.stream=iA;if(typeof Qe!=="undefined")e.CFB=Qe;if(typeof require!=="undefined"){var sA=undefined;if((sA||{}).Readable)eA(sA.Readable);try{er=undefined}catch(au){}}}if(typeof exports!=="undefined")make_xlsx_lib(exports);else if(typeof module!=="undefined"&&module.exports)make_xlsx_lib(module.exports);else if(typeof define==="function"&&define.amd)define("xlsx",function(){if(!XLSX.version)make_xlsx_lib(XLSX);return XLSX});else make_xlsx_lib(XLSX);if(typeof window!=="undefined"&&!window.XLSX)try{window.XLSX=XLSX}catch(e){}
 
 </script>
-<script>const DEMO = {"search": {"metadata": {"query": "антижир", "region": "Москва"}, "rows": [{"sku": "100001", "name": "Спрей для кухни, 500 мл", "seller": "Условный продавец 1", "price": 245, "rank": 1, "cpc": 16, "strategy": "Средняя стоимость клика", "cpo": null, "delivery": "0–1 день"}, {"sku": "100002", "name": "Пена от жира, 500 мл", "seller": "Условный продавец 2", "price": 257, "rank": 2, "cpc": 18, "strategy": "Автостратегия", "cpo": null, "delivery": "0–1 день"}, {"sku": "100003", "name": "Гель для плиты, 500 мл", "seller": "Условный продавец 3", "price": 279, "rank": 3, "cpc": 19, "strategy": "Средняя стоимость клика", "cpo": 0.07, "delivery": "0–1 день"}, {"sku": "100004", "name": "Антижир универсальный, 500 мл", "seller": "Условный продавец 4", "price": 299, "rank": 4, "cpc": 20, "strategy": "Средняя стоимость клика", "cpo": null, "delivery": "0–1 день"}, {"sku": "100005", "name": "Чистящее средство, 650 мл", "seller": "Условный продавец 5", "price": 315, "rank": 5, "cpc": 24, "strategy": "Автостратегия", "cpo": null, "delivery": "0–1 день"}, {"sku": "100000", "name": "Мой антижир, 500 мл", "seller": "Учебная карточка", "price": 289, "rank": null, "delivery": "1–2 дня"}]}, "goods": {"metadata": {"period": 28}, "rows": [{"sku": "100001", "name": "Спрей для кухни, 500 мл", "ordersValue": 650000, "drr": 0.045, "days": 28, "impressions": 1300000, "visits": 32500, "units": 2653}, {"sku": "100002", "name": "Пена от жира, 500 мл", "ordersValue": 480000, "drr": 0.05, "days": 28, "impressions": 960000, "visits": 24000, "units": 1868}, {"sku": "100003", "name": "Гель для плиты, 500 мл", "ordersValue": 360000, "drr": 0.055, "days": 28, "impressions": 720000, "visits": 18000, "units": 1290}, {"sku": "100004", "name": "Антижир универсальный, 500 мл", "ordersValue": 240000, "drr": 0.07, "days": 28, "impressions": 480000, "visits": 12000, "units": 803}, {"sku": "100005", "name": "Чистящее средство, 650 мл", "ordersValue": 155000, "drr": 0.075, "days": 28, "impressions": 310000, "visits": 7750, "units": 492}]}};</script>
+<script>const DEMO = {"search": {"metadata": {"query": "антижир", "region": "Москва"}, "rows": [{"sku": "100001", "name": "Спрей для кухни, 500 мл", "seller": "Условный продавец 1", "price": 245, "rank": 1, "cpc": 16, "strategy": "Средняя стоимость клика", "cpo": null, "delivery": "0–1 день"}, {"sku": "100002", "name": "Пена от жира, 500 мл", "seller": "Условный продавец 2", "price": 257, "rank": 2, "cpc": 18, "strategy": "Автостратегия", "cpo": null, "delivery": "0–1 день"}, {"sku": "100003", "name": "Гель для плиты, 500 мл", "seller": "Условный продавец 3", "price": 279, "rank": 3, "cpc": 19, "strategy": "Средняя стоимость клика", "cpo": 0.07, "delivery": "0–1 день"}, {"sku": "100004", "name": "Антижир универсальный, 500 мл", "seller": "Условный продавец 4", "price": 299, "rank": 4, "cpc": 20, "strategy": "Средняя стоимость клика", "cpo": null, "delivery": "0–1 день"}, {"sku": "100005", "name": "Чистящее средство, 650 мл", "seller": "Условный продавец 5", "price": 315, "rank": 5, "cpc": 24, "strategy": "Автостратегия", "cpo": null, "delivery": "0–1 день"}, {"sku": "100000", "name": "Мой антижир, 500 мл", "seller": "Учебная карточка", "price": 289, "rank": null, "delivery": "1–2 дня"}]}, "goods": {"metadata": {"period": 28}, "rows": [{"sku": "100001", "name": "Спрей для кухни, 500 мл", "ordersValue": 650000, "drr": 0.045, "days": 28, "impressions": 1300000, "visits": 32500, "units": 2653, "searchImpressions": 338000, "impressionOrder": 0.0024, "searchCart": 0.008, "cardCart": 0.163}, {"sku": "100002", "name": "Пена от жира, 500 мл", "ordersValue": 480000, "drr": 0.05, "days": 28, "impressions": 960000, "visits": 24000, "units": 1868, "searchImpressions": 249600, "impressionOrder": 0.0024, "searchCart": 0.008, "cardCart": 0.163}, {"sku": "100003", "name": "Гель для плиты, 500 мл", "ordersValue": 360000, "drr": 0.055, "days": 28, "impressions": 720000, "visits": 18000, "units": 1290, "searchImpressions": 187200, "impressionOrder": 0.0024, "searchCart": 0.008, "cardCart": 0.163}, {"sku": "100004", "name": "Антижир универсальный, 500 мл", "ordersValue": 240000, "drr": 0.07, "days": 28, "impressions": 480000, "visits": 12000, "units": 803, "searchImpressions": 124800, "impressionOrder": 0.0024, "searchCart": 0.008, "cardCart": 0.163}, {"sku": "100005", "name": "Чистящее средство, 650 мл", "ordersValue": 155000, "drr": 0.075, "days": 28, "impressions": 310000, "visits": 7750, "units": 492, "searchImpressions": 80600, "impressionOrder": 0.0024, "searchCart": 0.008, "cardCart": 0.163}, {"sku": "100000", "name": "Мой антижир, 500 мл", "impressions": 440000, "searchImpressions": 105000, "visits": 15000, "units": 1650, "impressionOrder": 0.0038, "searchCart": 0.012, "cardCart": 0.18}]}};</script>
 <script>
 "use strict";
 
@@ -400,6 +408,10 @@ const fields = {
     drr: [/^дрр(?:,?\s*%)?$/],
     days: [/^дней с продвижением$/],
     impressions: [/^показы всего$/],
+    searchImpressions: [/^показы в поиске и каталоге$/],
+    impressionOrder: [/^конверсия из показа в заказ$/],
+    searchCart: [/^конверсия из поиска и каталога в корзину$/],
+    cardCart: [/^конверсия из карточки в корзину$/],
     visits: [/^посещения карточки товара$/],
     averagePrice: [/^средняя цена(?:,? (?:₽|руб\.?))?$/],
     price: [/^цена на сайте(?: \(.*\))?$/],
@@ -479,6 +491,10 @@ function parseReport(buffer, kind) {
             days:cpcDays ? Number(cpcDays[1]) : nonnegative(get("days")),
             impressions:nonnegative(get("impressions")), visits:nonnegative(get("visits")),
             units:nonnegative(get("orders")),
+            searchImpressions:nonnegative(get("searchImpressions")),
+            impressionOrder:percent(get("impressionOrder"), getFormat("impressionOrder")),
+            searchCart:percent(get("searchCart"), getFormat("searchCart")),
+            cardCart:percent(get("cardCart"), getFormat("cardCart")),
           });
         }
       }
@@ -537,6 +553,7 @@ const minPerItem = 2000;
 const minOrderFee = 5;
 const state = {
   search:null, goods:null, demo:false, selected:new Set(), table:[], bids:[],
+  expandedSku:null, compareFunnel:false,
   pendingTokens:{search:0, goods:0}, reference:null, scenario:null, priorGoal:"clicks",
 };
 let goodsIndex = new Map();
@@ -575,6 +592,7 @@ function loadDemo() {
   state.search = DEMO.search;
   state.goods = DEMO.goods;
   state.demo = true;
+  state.expandedSku = null;
   setInput("upload-search", "");
   setInput("upload-goods", "");
   setSourceStatus("search", "Учебный пример · вымышленные позиции");
@@ -593,6 +611,7 @@ async function loadFile(kind, file) {
     state.search = null;
     state.goods = null;
     state.selected.clear();
+    state.expandedSku = null;
     setSourceStatus("search", initialLabels.search);
     setSourceStatus("goods", initialLabels.goods);
     setInput("period", "");
@@ -616,7 +635,10 @@ async function loadFile(kind, file) {
     const previousOwn = value("own");
     state[kind] = report;
     if (kind === "goods") setInput("period", report.metadata.period);
-    if (kind === "search") selectRange();
+    if (kind === "search") {
+      state.expandedSku = null;
+      selectRange();
+    }
     rebuildProducts(previousOwn);
     setSourceStatus(kind, file.name + " · строк " + format(report.rows.length));
   } catch (error) {
@@ -684,8 +706,17 @@ function renderTable() {
     const productTitle = state.demo ? "<strong>" + productName + "</strong>" :
       '<a target="_blank" rel="noopener noreferrer" href="https://www.ozon.ru/product/' +
       row.sku + '">' + productName + "</a>";
+    const expanded = state.expandedSku === row.sku;
+    const comparison = expanded && state.compareFunnel && !own;
+    const toggleButton = (action, text, active) =>
+      '<button class="outline" type="button" data-funnel-action="' + action + '" data-product="' +
+      row.sku + '" aria-expanded="' + active + '"' +
+      (expanded ? ' aria-controls="funnel-' + row.sku + '"' : "") + '>' + text + '</button>';
+    const funnelActions = '<div class="funnel-actions">' +
+      toggleButton("show", "Воронка и конверсия", expanded) +
+      (own ? "" : toggleButton("compare", "В сравнение", comparison)) + "</div>";
     const product = productTitle + "<small>" +
-      escapeHtml([row.sku, row.seller, row.delivery].filter(Boolean).join(" · ") + productSource + matchStatus) + "</small>";
+      escapeHtml([row.sku, row.seller, row.delivery].filter(Boolean).join(" · ") + productSource + matchStatus) + "</small>" + funnelActions;
     const totals = row.totals;
     const turnoverCell = totals.turnover == null ? "—" : financeLine(rub(totals.turnover), reportPeriodLabel) +
       (period === 30 || totals.turnover30 == null ? "" : financeLine("≈ " + rub(totals.turnover30), "30 дн."));
@@ -694,16 +725,18 @@ function renderTable() {
     const spendCell = totals.spend == null ? "—" : financeLine(rub(totals.spend), reportPeriodLabel) +
       (period === 30 || totals.spend30 == null ? "" : financeLine(rub(totals.spend30), "30 дн.")) +
       (period === 7 || totals.spend7 == null ? "" : financeLine(rub(totals.spend7), "7 дн."));
-    const {ctr, unitsPerVisit} = productFunnel(row.goods);
+    const {ctr, unitsPerVisit, recommendationImpressions} = productFunnel(row.goods);
     const funnelCell = (ctr == null ? "" : financeLine(pct(ctr), "общий CTR")) +
-      (unitsPerVisit == null ? "" : financeLine(format(unitsPerVisit * 100, 2), "шт. на 100 визитов"));
+      (unitsPerVisit == null ? "" : financeLine(format(unitsPerVisit * 100, 2), "шт. на 100 визитов")) +
+      (recommendationImpressions == null ? "" : financeLine("≈ " + format(recommendationImpressions), "показы в рекомендациях"));
     return "<tr><td>" + check + "</td><td>" + row.rank + '</td><td class="name">' + product + "</td>" +
       '<td class="num" data-metric="turnover">' + turnoverCell + '</td><td class="num" data-metric="drr">' +
       drrCell + '</td><td class="num" data-metric="spend">' + spendCell + "</td>" +
       '<td class="num" data-metric="funnel">' + (funnelCell || "—") + "</td>" +
       '<td class="num">' + rub(row.price) + '</td><td class="num">' + rub(row.cpc, 2) +
       "</td><td>" + escapeHtml(row.strategy && !dash(row.strategy) ? row.strategy : "—") +
-      '</td><td class="num">' + pct(row.cpo) + '</td><td class="num">' + format(row.goods?.days) + "</td></tr>";
+      '</td><td class="num">' + pct(row.cpo) + '</td><td class="num">' + format(row.goods?.days) + "</td></tr>" +
+      (expanded ? renderFunnelDetails(row, comparison) : "");
   }).join("");
 
   const notes = [];
@@ -721,11 +754,83 @@ function renderTable() {
   set("table-note", notes.join(" "));
 }
 function productFunnel(product) {
+  const total = product?.impressions ?? null;
+  const search = product?.searchImpressions ?? null;
   return {
+    recommendationImpressions:total != null && search != null && total >= search ? total - search : null,
     ctr:ratio(product?.visits, product?.impressions),
     unitsPerVisit:ratio(product?.units, product?.visits),
   };
 }
+const funnelSections = [
+  ["Показы и охват", [
+    ["Все показы", card => card.goods?.impressions],
+    ["Показы в поиске и каталоге", card => card.goods?.searchImpressions],
+    ["Показы в рекомендациях ≈", card => card.funnel.recommendationImpressions],
+    ["Доля рекомендаций ≈", card => ratio(card.funnel.recommendationImpressions, card.goods?.impressions), pct],
+  ]],
+  ["Переходы в карточку", [
+    ["Посещения карточки", card => card.goods?.visits],
+    ["Общий CTR · посещения ÷ все показы", card => card.funnel.ctr, pct],
+  ]],
+  ["Добавления в корзину", [
+    ["Из поиска и каталога", card => card.goods?.searchCart, pct],
+    ["Из карточки товара", card => card.goods?.cardCart, pct],
+  ]],
+  ["Заказы", [
+    ["Заказано товаров, шт.", card => card.goods?.units],
+    ["Конверсия из показа в заказ", card => card.goods?.impressionOrder, pct],
+    ["Заказанные штуки на 100 визитов", card => card.funnel.unitsPerVisit == null ?
+      null : card.funnel.unitsPerVisit * 100, n => format(n, 2)],
+  ]],
+];
+
+function renderFunnelMetrics(cards) {
+  const groups = funnelSections.map(([title, metrics]) => {
+    const rows = metrics.map(([label, get, display = format]) => {
+      const values = cards.map(get);
+      const base = cards.length > 1 ? 0 : display === format ? cards[0].goods?.impressions ?? 0 : display === pct ? 1 : 100;
+      const maximum = Math.max(base, ...values.map(amount => amount ?? 0));
+      const bars = cards.map(({label, own}, index) => {
+        const amount = values[index];
+        const width = maximum && amount != null ? amount / maximum * 100 : 0;
+        const track = amount == null ? "" : '<div class="funnel-track" aria-hidden="true"><span' +
+          (own ? ' class="own-bar"' : "") + ' style="width:' + width + '%"></span></div>';
+        return '<div><div class="funnel-value"><span>' + label + '</span><strong>' +
+          display(amount) + '</strong></div>' + track + '</div>';
+      }).join("");
+      return '<div class="funnel-metric"><strong>' + label + '</strong><div class="funnel-bars">' + bars + '</div></div>';
+    }).join("");
+    return '<section class="funnel-group"><h4>' + title + '</h4>' + rows + '</section>';
+  }).join("");
+  return '<div class="funnel-charts">' + groups + '</div>';
+}
+
+function renderFunnelDetails(row, comparing) {
+  const ownSku = value("own");
+  const isOwn = ownSku === row.sku;
+  const ownGoods = goodsIndex.get(ownSku);
+  const card = (label, goods, own) => ({label, goods, own, funnel:productFunnel(goods)});
+  const current = card(isOwn ? "Ваш товар" : "Конкурент", row.goods, isOwn);
+  const cards = comparing ? [card("Ваш товар", ownGoods, true), current] : [current];
+  const options = comparing ? [...$("own").options].filter(item => item.value !== row.sku).map(item =>
+    '<option value="' + escapeHtml(item.value) + '"' + (item.value === ownSku ? " selected" : "") + '>' +
+    escapeHtml(item.value ? item.text : "Выберите товар из отчётов") + '</option>').join("") : "";
+  const ownPicker = comparing ? '<label class="field">Ваш товар для сравнения<select id="funnel-own">' + options +
+    '</select></label>' : "";
+  const ownMissing = comparing && !ownGoods ? '<p class="small notice">' + (ownSku ?
+    "По вашему SKU нет данных в отчёте «Товары на Ozon»." : "Выберите свой товар, чтобы добавить его показатели.") + '</p>' : "";
+  const currentMissing = row.goods == null ? '<p class="small notice">По этому SKU нет данных в отчёте «Товары на Ozon».</p>' : "";
+  const summary = comparing ? '<p class="small">Полосы сравнивают товары внутри каждого показателя.</p>' :
+    '<p class="small">Полосы для объёмов показывают долю от всех показов.</p>';
+  const showMetrics = cards.some(item => item.goods);
+  return '<tr class="funnel-detail"><td colspan="12"><section class="funnel-panel" id="funnel-' + row.sku + '">' +
+    '<h3>' + (comparing ? "Сравнение воронок" : "Воронка и конверсия") + ' · ' + escapeHtml(row.name) + '</h3>' +
+    ownPicker + ownMissing + currentMissing + (showMetrics ? summary + renderFunnelMetrics(cards) +
+      '<p class="small">Показы в рекомендациях ≈ все показы − показы в поиске и каталоге. В XLSX Ozon даёт общие показы с учётом посещений карточки, поэтому разница служит оценкой.</p>' : "") +
+    '</section></td></tr>';
+}
+
 function funnelSummary({ctr, unitsPerVisit}) {
   const values = [];
   if (ctr != null) values.push("общий CTR " + pct(ctr));
@@ -968,13 +1073,17 @@ function downloadCsv() {
       "Расход за период — оценка (₽)","Расход на 30 дн. — оценка (₽)","Средний расход за 7 дн. (₽)",
       "Цена на сайте (₽)","Ставка за клик (₽)","Стратегия","Ставка за заказ (%)","Дни CPC за период",
       "Учесть ставку конкурента","Тип товара","Показы всего","Посещения карточки","Заказано товаров (шт.)",
-      "Общий CTR (%)","Заказанные шт. на 100 визитов"],
+      "Общий CTR (%)","Заказанные шт. на 100 визитов","Показы в поиске и каталоге",
+      "Показы в рекомендациях (оценка)","Конверсия из показа в заказ (%)",
+      "Конверсия из поиска и каталога в корзину (%)","Конверсия из карточки в корзину (%)"],
     ...state.table.map(r => [
       r.rank, r.sku, r.name, r.seller, r.period, r.totals.turnover, r.totals.turnover30,
       percentage(r.totals.reportDrr), percentage(r.totals.drr30), r.totals.spend, r.totals.spend30, r.totals.spend7,
       r.price, r.cpc, r.strategy, percentage(r.cpo), r.goods?.days, isSelected(r) ? "Да" : "Нет",
       r.sku === value("own") ? "Ваш товар" : "Конкурент", r.goods?.impressions, r.goods?.visits, r.goods?.units,
       percentage(productFunnel(r.goods).ctr), percentage(productFunnel(r.goods).unitsPerVisit),
+      r.goods?.searchImpressions, productFunnel(r.goods).recommendationImpressions,
+      percentage(r.goods?.impressionOrder), percentage(r.goods?.searchCart), percentage(r.goods?.cardCart),
     ]),
   ];
   const csvEscape = item => {
@@ -1001,7 +1110,25 @@ $("own").addEventListener("change", render);
 $("select-all").addEventListener("click", () => { selectRange(); render(); });
 $("clear").addEventListener("click", () => { state.selected.clear(); render(); });
 $("export").addEventListener("click", downloadCsv);
+$("rows").addEventListener("click", event => {
+  const button = event.target.closest("button[data-funnel-action]");
+  if (!button) return;
+  const sku = button.dataset.product;
+  const action = button.dataset.funnelAction;
+  const wasOpen = state.expandedSku === sku;
+  if (wasOpen && (action === "show" || state.compareFunnel)) state.expandedSku = null;
+  else state.expandedSku = sku;
+  state.compareFunnel = action === "compare";
+  renderTable();
+  $("rows").querySelector('button[data-funnel-action="' + action + '"][data-product="' + sku + '"]')?.focus({preventScroll:true});
+});
 $("rows").addEventListener("change", event => {
+  if (event.target.id === "funnel-own") {
+    setInput("own", event.target.value);
+    render();
+    $("funnel-own")?.focus({preventScroll:true});
+    return;
+  }
   const sku = event.target.dataset.sku;
   if (!sku) return;
   if (event.target.checked) state.selected.add(sku);

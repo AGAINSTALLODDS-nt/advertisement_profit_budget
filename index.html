@@ -37,7 +37,7 @@ details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}summar
 </div><p class="small" id="dataset" aria-live="polite"></p>
 </section>
 <section class="panel" id="competitors" aria-labelledby="competitor-heading">
-<div class="section-head"><div><h2 id="competitor-heading">Конкуренты в выдаче</h2><p>Отметьте сопоставимые карточки для расчёта ориентира ставки.</p></div><div class="actions"><button type="button" id="export" class="outline">Скачать CSV</button><a href="#budget" class="button">К бюджету ↓</a></div></div>
+<div class="section-head"><div><h2 id="competitor-heading">Конкуренты в выдаче</h2><p>Отметьте товары конкурентов, чьи ставки хотите учесть при расчёте вашей цены за клик.</p></div><div class="actions"><button type="button" id="export" class="outline">Скачать CSV</button><a href="#budget" class="button">К бюджету ↓</a></div></div>
 <div class="controls">
 <label class="field">Места с 1 по<input type="number" id="top" value="15" min="1" max="1000" step="1"></label>
 <label class="field">Дней в исходном отчёте<input type="number" id="period" min="1" max="366" step="1" placeholder="Из файла"></label>
@@ -47,11 +47,11 @@ details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}summar
 <div class="metrics" aria-live="polite">
 <div class="metric"><span>Совпадения по SKU</span><strong id="matching">—</strong><small>В выбранном диапазоне</small></div>
 <div class="metric"><span>Медиана расходов за 7 дней</span><strong id="median-spend">—</strong><small id="med-count">Оценка на SKU</small></div>
-<div class="metric"><span>Медиана ставки за клик</span><strong id="median-cpc">—</strong><small id="bid-range">По отмеченным карточкам</small></div>
+<div class="metric"><span>Медиана ставки за клик</span><strong id="median-cpc">—</strong><small id="bid-range">По отмеченным конкурентам</small></div>
 </div>
 <p class="small table-context" id="table-context" hidden></p>
 <div class="table-wrap" tabindex="0" aria-label="Таблица конкурентов" id="table-wrap">
-<table><thead><tr><th scope="col">Аналог</th><th scope="col">Место</th><th scope="col">Карточка</th><th scope="col" class="num">Оборот заказов</th><th scope="col" class="num">ДРР</th><th scope="col" class="num">Расходы на рекламу ≈</th><th scope="col" class="num">Цена</th><th scope="col" class="num">Ставка<br>за клик</th><th scope="col">Стратегия</th><th scope="col" class="num">За заказ</th><th scope="col" class="num">Дни CPC</th></tr></thead><tbody id="rows"></tbody></table>
+<table><thead><tr><th scope="col" title="Включить ставку конкурента в медиану для вашего плана">Учесть<br>ставку</th><th scope="col">Место</th><th scope="col">Товар</th><th scope="col" class="num">Оборот заказов</th><th scope="col" class="num">ДРР</th><th scope="col" class="num">Расходы на рекламу ≈</th><th scope="col" class="num">Воронка Ozon</th><th scope="col" class="num">Цена на сайте</th><th scope="col" class="num">Ставка<br>за клик</th><th scope="col">Стратегия</th><th scope="col" class="num">За заказ</th><th scope="col" class="num">Дни CPC</th></tr></thead><tbody id="rows"></tbody></table>
 </div>
 <p class="small table-note" id="table-note">Загрузите два отчёта или откройте пример.</p>
 </section>
@@ -67,12 +67,12 @@ details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}summar
 <label class="field wide" id="strategy-field">Стратегия оплаты за клик<select id="strategy"><option value="avg">Средняя стоимость клика</option><option value="auto">Автостратегия</option><option value="drr">Целевой расход (ДРР)</option><option value="top">Вывод в топ</option></select></label>
 <p class="full small strategy-note" id="strategy-note"></p>
 <label class="field" id="placement-field">Размещение<select id="placement"><option value="search">Поиск</option><option value="both">Поиск и рекомендации</option></select></label>
-<label class="field" id="cpc-field">Плановый CPC, ₽<input id="cpc" type="text" inputmode="decimal" placeholder="Из аналогов"><small id="cpc-hint"></small></label>
+<label class="field" id="cpc-field">Ваша плановая цена клика, ₽<input id="cpc" type="text" inputmode="decimal" placeholder="Медиана ставок конкурентов"><small id="cpc-hint"></small></label>
 <label class="field" id="min-cpc-field">Мин. ставка из кабинета, ₽<input id="min-cpc" type="text" inputmode="decimal" placeholder="Если известна"></label>
 <label class="field">Цель на неделю<select id="goal-type"><option value="clicks">Клики</option><option value="orders">Заказы</option><option value="views">Показы</option></select></label>
 <label class="field">Цель на карточку<input id="goal" type="text" inputmode="numeric" value="100"></label>
-<label class="field" id="ctr-field">Рекламный CTR, %<input id="ctr" type="text" inputmode="decimal" placeholder="Клики ÷ показы"></label>
-<label class="field" id="cr-field">Рекламный CR, %<input id="cr" type="text" inputmode="decimal" placeholder="Заказы ÷ клики"></label>
+<label class="field" id="ctr-field">CTR рекламы вашего товара, %<input id="ctr" type="text" inputmode="decimal" placeholder="Клики ÷ показы"></label>
+<label class="field" id="cr-field">CR рекламы вашего товара, %<input id="cr" type="text" inputmode="decimal" placeholder="Заказы ÷ клики"></label>
 <label class="field" id="price-field">Выручка за заказ, ₽<input id="price" type="text" inputmode="decimal" placeholder="Для расчёта ДРР"></label>
 <label class="field">Маржа с заказа, ₽<input id="margin" type="text" inputmode="decimal" placeholder="До рекламы"></label>
 <label class="field" id="drr-field">Целевой ДРР CPC, %<input id="target-drr" type="text" inputmode="decimal" placeholder="Из настроек кампании"></label>
@@ -88,15 +88,16 @@ details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}summar
 </aside>
 </div>
 <details id="score-details">
-<summary>Сравнить ставки с поправкой на CTR и CR</summary>
+<summary>Сравнить ставку вашего товара со ставкой конкурента</summary>
 <p class="small">При одинаковой оценке продвижения более высокий CTR позволяет снизить ставку за клик при прочих равных. CR влияет на вклад оплаты за заказ. В модели вероятность заказа равна CTR × CR. Сценарий сравнивает только рекламную оценку. Цена фактического клика и место зависят от аукциона и органической оценки.</p>
 <div class="form-grid">
-<label class="field full">Карточка для сравнения<select id="ref"><option value="">Загрузите отчёт по выдаче</option></select></label>
-<label class="field">CTR аналога, %<input id="ref-ctr" type="text" inputmode="decimal" placeholder="Ввести сценарий"></label>
-<label class="field" id="ref-cr-field">CR аналога, %<input id="ref-cr" type="text" inputmode="decimal" placeholder="Нужен при CPO"></label>
-<label class="field" id="ref-price-field">База заказа аналога, ₽<input id="ref-price" type="text" inputmode="decimal" placeholder="Для расчёта CPO"></label>
+<label class="field full">Товар конкурента<select id="ref"><option value="">Загрузите отчёт по выдаче</option></select></label>
+<label class="field">CTR конкурента для сценария, %<input id="ref-ctr" type="text" inputmode="decimal" placeholder="Ввести сценарий"></label>
+<label class="field" id="ref-cr-field">CR конкурента для сценария, %<input id="ref-cr" type="text" inputmode="decimal" placeholder="Нужен при CPO"></label>
+<label class="field" id="ref-price-field">База начисления CPO конкурента, ₽<input id="ref-price" type="text" inputmode="decimal" placeholder="Для расчёта CPO"></label>
 </div>
 <p id="ref-hint" class="small"></p>
+<button type="button" class="outline" id="use-competitor-funnel" hidden>Подставить общую воронку конкурента как оценку</button>
 <div class="scenario-result" id="score-result" aria-live="polite"></div><button type="button" class="outline" id="use-scenario" disabled>Подставить CPC в план</button>
 </details>
 </section>
@@ -108,7 +109,7 @@ details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}summar
 <article><h3>Оплата за клик и стратегии</h3><p>В «Средней стоимости клика» вы задаёте среднюю ставку. Автостратегия оптимизирует число кликов в рамках бюджета. «Целевой расход» подбирает ставки под ДРР кампании в поиске и рекомендациях. Ozon указывает порог от 5% и обучение примерно на первых пяти заказах. «Вывод в топ» работает в поиске.</p><a href="https://docs.ozon.ru/global/promotion/product-promotions/pay-per-click/item-rate/" target="_blank" rel="noopener noreferrer">Ozon · Ставки и стратегии</a> · <a href="https://t.me/ozonmarketplace/3171" target="_blank" rel="noopener noreferrer">Обновление целевого ДРР</a></article>
 <article><h3>Размещения и конкурентная ставка</h3><p>«Поиск и рекомендации» добавляет показы в карточках, корзине и на странице оплаченного заказа. Минимальная ставка зависит от категории, цены и размещения. Конкурентную ставку Ozon считает по аукционам товара за последние 7 дней, а при отсутствии истории использует данные категории. Введите её вручную для расчёта, если она доступна в кабинете.</p><a href="https://docs.ozon.ru/global/promotion/product-promotions/pay-per-click/launch-promotion/" target="_blank" rel="noopener noreferrer">Ozon · Размещения</a> · <a href="https://docs.ozon.ru/global/promotion/product-promotions/pay-per-click/item-rate/" target="_blank" rel="noopener noreferrer">Конкурентная ставка</a></article>
 <article><h3>Оплата за заказ и комбо</h3><p>Ozon начисляет процент от установленной продавцом цены без скидок по акциям по атрибутированным заказам. В прогнозе одна штука на заказ и минимальное списание 5 ₽ при активной ставке. В комбо суммируем CPC и CPO. Ставку для своего товара берите в кабинете.</p><a href="https://docs.ozon.ru/global/promotion/product-promotions/pay-per-order/launch-promotion/" target="_blank" rel="noopener noreferrer">Ozon · Ставка и расчёт</a> · <a href="https://docs.ozon.ru/global/promotion/product-promotions/pay-per-order/view-results/" target="_blank" rel="noopener noreferrer">Атрибуция</a></article>
-<article><h3>CTR и CR</h3><p>Ozon использует прогнозируемые вероятности клика и заказа. При сравнимых условиях более высокие вероятности могут дать тот же рекламный балл при меньшей ставке. Рекламные CTR и CR берите из статистики кампании за сопоставимый период и размещение. В общем отчёте доступны только приблизительные коэффициенты по всем источникам трафика.</p><a href="https://docs.ozon.ru/global/promotion/product-promotions/ozon-search/" target="_blank" rel="noopener noreferrer">Ozon · Как устроен поиск</a> · <a href="https://docs.ozon.ru/global/promotion/product-promotions/pay-per-click/view-results/" target="_blank" rel="noopener noreferrer">Отчёт по CPC</a></article>
+<article><h3>CTR и CR</h3><p>Ozon использует прогнозируемые вероятности клика и заказа. При сравнимых условиях более высокие вероятности могут дать тот же рекламный балл при меньшей ставке. Рекламные CTR и CR берите из статистики кампании за сопоставимый период и размещение. В таблице общий CTR = посещения карточки ÷ все показы. Заказанные штуки ÷ посещения — ориентир конверсии, поскольку метрика учитывает количество единиц в заказе, отмены и возвраты. Общие показатели включают весь трафик Ozon. В сценарии их можно использовать как приближение рекламных CTR и CR.</p><a href="https://docs.ozon.ru/global/promotion/product-promotions/ozon-search/" target="_blank" rel="noopener noreferrer">Ozon · Как устроен поиск</a> · <a href="https://docs.ozon.ru/global/promotion/product-promotions/pay-per-click/view-results/" target="_blank" rel="noopener noreferrer">Отчёт по CPC</a></article>
 </div>
 </section>
 </main><footer class="wrap foot small">Выгрузки и параметры расчёта остаются в этой вкладке.</footer>
@@ -658,23 +659,25 @@ function renderTable() {
   set("med-count", spendRows.length ? "Рассчитано для " + spendRows.length + " SKU" : "Оценка на SKU");
   set("median-cpc", rub(median(bids), 2));
   set("bid-range", bids.length ? rub(Math.min(...bids), 2) + " – " + rub(Math.max(...bids), 2) + " · n = " + bids.length :
-    "По отмеченным карточкам");
+    "По отмеченным конкурентам");
   $("select-all").disabled = !hasRows;
   $("clear").disabled = !checked;
   $("export").disabled = !hasRows;
   show("table-wrap", hasRows);
   show("table-context", hasRows && state.goods != null);
   set("table-context", "Оборот из отчёта включает отмены и возвраты. ДРР Ozon указан за период отчёта. " +
-    "Для пересчёта на 30 дней используется средний дневной темп. Расходы на рекламу оценочные.");
+    "Для пересчёта на 30 дней используется средний дневной темп. Расходы на рекламу оценочные. " +
+    "Воронка Ozon за период отчёта: общий CTR — посещения ÷ все показы, штуки на визит — заказанные товары ÷ посещения.");
 
   const financeLine = (amount, label) => '<div class="finance-line"><strong>' + amount +
     "</strong><small>" + label + "</small></div>";
   $("rows").innerHTML = state.table.map(row => {
     const own = row.sku === value("own");
     const hasGoods = row.goods != null;
-    const productSource = own ? " · Ваш товар" : row.goods === null ? " · Дубликат SKU" :
+    const productSource = own ? " · Ваш товар" : " · Конкурент";
+    const matchStatus = row.goods === null ? " · Дубликат SKU" :
       !hasGoods && state.goods ? " · Без совпадения" : "";
-    const label = escapeHtml("Выбрать аналог на месте " + row.rank + " " + row.name);
+    const label = escapeHtml("Учесть ставку конкурента на месте " + row.rank + ": " + row.name);
     const check = '<input type="checkbox" data-sku="' + row.sku + '" aria-label="' + label + '"' +
       (own ? " disabled" : "") + (isSelected(row) ? " checked" : "") + ">";
     const productName = escapeHtml(row.name);
@@ -682,7 +685,7 @@ function renderTable() {
       '<a target="_blank" rel="noopener noreferrer" href="https://www.ozon.ru/product/' +
       row.sku + '">' + productName + "</a>";
     const product = productTitle + "<small>" +
-      escapeHtml([row.sku, row.seller, row.delivery].filter(Boolean).join(" · ") + productSource) + "</small>";
+      escapeHtml([row.sku, row.seller, row.delivery].filter(Boolean).join(" · ") + productSource + matchStatus) + "</small>";
     const totals = row.totals;
     const turnoverCell = totals.turnover == null ? "—" : financeLine(rub(totals.turnover), reportPeriodLabel) +
       (period === 30 || totals.turnover30 == null ? "" : financeLine("≈ " + rub(totals.turnover30), "30 дн."));
@@ -691,9 +694,13 @@ function renderTable() {
     const spendCell = totals.spend == null ? "—" : financeLine(rub(totals.spend), reportPeriodLabel) +
       (period === 30 || totals.spend30 == null ? "" : financeLine(rub(totals.spend30), "30 дн.")) +
       (period === 7 || totals.spend7 == null ? "" : financeLine(rub(totals.spend7), "7 дн."));
+    const {ctr, unitsPerVisit} = productFunnel(row.goods);
+    const funnelCell = (ctr == null ? "" : financeLine(pct(ctr), "общий CTR")) +
+      (unitsPerVisit == null ? "" : financeLine(format(unitsPerVisit * 100, 2), "шт. на 100 визитов"));
     return "<tr><td>" + check + "</td><td>" + row.rank + '</td><td class="name">' + product + "</td>" +
       '<td class="num" data-metric="turnover">' + turnoverCell + '</td><td class="num" data-metric="drr">' +
       drrCell + '</td><td class="num" data-metric="spend">' + spendCell + "</td>" +
+      '<td class="num" data-metric="funnel">' + (funnelCell || "—") + "</td>" +
       '<td class="num">' + rub(row.price) + '</td><td class="num">' + rub(row.cpc, 2) +
       "</td><td>" + escapeHtml(row.strategy && !dash(row.strategy) ? row.strategy : "—") +
       '</td><td class="num">' + pct(row.cpo) + '</td><td class="num">' + format(row.goods?.days) + "</td></tr>";
@@ -710,8 +717,20 @@ function renderTable() {
   if (!factor) notes.push("Поправка цен должна быть больше нуля.");
   if (duplicates) notes.push("Строки с дубликатами SKU в отчёте по товарам: " + duplicates + ". Для них расход не рассчитан.");
   if (cpcZero) notes.push("SKU с 0 днями CPC при ненулевом ДРР: " + cpcZero + ".");
-  if (spendRows.length) notes.push("Медиана расходов рассчитана по совпавшим SKU в диапазоне. Ставки для плана — по отмеченным аналогам.");
+  if (spendRows.length) notes.push("Медиана расходов рассчитана по совпавшим SKU в диапазоне. В плане используется медианная ставка отмеченных конкурентов.");
   set("table-note", notes.join(" "));
+}
+function productFunnel(product) {
+  return {
+    ctr:ratio(product?.visits, product?.impressions),
+    unitsPerVisit:ratio(product?.units, product?.visits),
+  };
+}
+function funnelSummary({ctr, unitsPerVisit}) {
+  const values = [];
+  if (ctr != null) values.push("общий CTR " + pct(ctr));
+  if (unitsPerVisit != null) values.push(format(unitsPerVisit * 100, 2) + " заказанных шт. на 100 визитов");
+  return values.length ? "Воронка из «Товары на Ozon»: " + values.join(", ") : "";
 }
 function renderOwn() {
   const sku = value("own");
@@ -724,11 +743,8 @@ function renderOwn() {
   if (snapshot) meta.push(snapshot.rank ? "Место " + snapshot.rank : "Без позиции в снимке");
   if (snapshot?.price) meta.push("Цена на сайте " + rub(snapshot.price, 2));
   if (snapshot?.delivery && !dash(snapshot.delivery)) meta.push("Доставка " + snapshot.delivery);
-  const ctr = ratio(history?.visits, history?.impressions);
-  const cr = ratio(history?.units, history?.visits);
-  if (ctr != null || cr != null) {
-    meta.push("Общая воронка: посещения / показы " + pct(ctr) + ", заказанные штуки / посещения " + pct(cr));
-  }
+  const funnel = productFunnel(history);
+  if (funnel.ctr != null || funnel.unitsPerVisit != null) meta.push(funnelSummary(funnel));
   if (!history && state.goods) meta.push("Статистика по точному SKU отсутствует");
   $("own-note").className = snapshot && !snapshot.rank ? "full small notice" : "full small muted";
   set("own-note", meta.join(" · "));
@@ -783,15 +799,15 @@ function renderBudget() {
   if (!goal || !Number.isInteger(goal) || !Number.isSafeInteger(goal)) limits.push("Укажите целую положительную цель на карточку.");
   if (clicksEnabled && formatGoal === "orders" && !cr) limits.push("Для цели в заказах укажите рекламный CR больше 0%.");
   if (clicksEnabled && formatGoal === "views" && ctr === null) limits.push("Для цели в показах укажите рекламный CTR от 0 до 100%.");
-  if (clicksEnabled && cpc == null) limits.push("Укажите плановый CPC или отметьте аналоги со ставками.");
+  if (clicksEnabled && cpc == null) limits.push("Введите плановую цену клика или отметьте товары конкурентов со ставками.");
   if (!clicksEnabled && fee == null) limits.push("Укажите ставку CPO и базу начисления.");
   if (placementConflict) limits.push(strategy === "drr" ?
     "Для «Целевого расхода» выберите «Поиск и рекомендации»." : "Для «Вывода в топ» выберите «Поиск».");
 
   const priceStrings = [];
-  if (clicksEnabled && !isManualCpc && market != null) priceStrings.push("Ориентир из аналогов " + rub(market, 2));
+  if (clicksEnabled && !isManualCpc && market != null) priceStrings.push("Медиана ставок отмеченных конкурентов " + rub(market, 2));
   if (clicksEnabled && isManualCpc) priceStrings.push("Введённый сценарий");
-  if (clicksEnabled && !isManualCpc && market == null) priceStrings.push("Отметьте аналоги или введите CPC");
+  if (clicksEnabled && !isManualCpc && market == null) priceStrings.push("Отметьте товары конкурентов или введите цену клика.");
   set("cpc-hint", priceStrings.join(" · "));
 
   if (clicksEnabled && minCpc != null && cpc != null && cpc < minCpc) {
@@ -877,7 +893,7 @@ function refreshReferences() {
   const candidates = refs.filter(isSelected);
   const first = candidates.find(row => row.cpc === median(state.bids)) ?? candidates[0] ?? refs[0];
   const next = refs.find(row => row.sku === prior) ?? first;
-  $("ref").innerHTML = (refs.length ? "" : option("", "Нет карточки со ставкой")) + refs.map(row =>
+  $("ref").innerHTML = (refs.length ? "" : option("", "Нет товара конкурента со ставкой")) + refs.map(row =>
     option(row.sku, row.rank + " · " + row.name + " · " + row.sku)).join("");
   setInput("ref", next?.sku ?? "");
   if (next?.sku !== state.reference) {
@@ -903,17 +919,19 @@ function renderScenario() {
   const refHasCpo = ref?.cpo > 0;
   show("ref-cr-field", refHasCpo);
   show("ref-price-field", refHasCpo);
-  if (ref) parts.push("Ставка аналога за клик " + rub(ref.cpc, 2), "за заказ " + pct(ref.cpo));
+  if (ref) parts.push("Ставка конкурента за клик " + rub(ref.cpc, 2), "ставка конкурента за заказ " + pct(ref.cpo));
   if (refHasCpo && ref?.price) parts.push("Цена из снимка подставлена как сценарий базы заказа");
-  const proxyCtr = ratio(ref?.goods?.visits, ref?.goods?.impressions);
-  const proxyCr = ratio(ref?.goods?.units, ref?.goods?.visits);
-  if (proxyCtr != null || proxyCr != null) parts.push("Общая воронка аналога: посещения / показы " + pct(proxyCtr) +
-    ", заказанные штуки / посещения " + pct(proxyCr));
+  const funnel = productFunnel(ref?.goods);
+  const funnelInfo = funnelSummary(funnel);
+  if (funnelInfo) parts.push(funnelInfo);
+  const canUseCtr = funnel.ctr > 0 && funnel.ctr <= 1;
+  const canUseCr = refHasCpo && funnel.unitsPerVisit != null && funnel.unitsPerVisit <= 1;
+  show("use-competitor-funnel", canUseCtr || canUseCr);
   set("ref-hint", parts.join(" · "));
 
-  if (!ref) result = "Выберите карточку со ставкой.";
-  else if (!ctr || !refCtr) result = "Укажите CTR своей карточки и аналога.";
-  else if (refHasCpo && (refCr == null || refPrice == null)) result = "Для CPO аналога введите CR и базу заказа.";
+  if (!ref) result = "Выберите товар конкурента со ставкой.";
+  else if (!ctr || !refCtr) result = "Укажите CTR вашего товара и товара конкурента.";
+  else if (refHasCpo && (refCr == null || refPrice == null)) result = "Для оплаты за заказ у конкурента укажите CR и базу начисления.";
   else if (ownCpo == null || (ownCpo > 0 && (cr == null || ownPrice == null))) result = "Для своего CPO укажите CR, ставку и базу заказа.";
   else {
     const theirFee = refHasCpo ? ref.cpo * refPrice * refCr : 0;
@@ -948,11 +966,15 @@ function downloadCsv() {
     ["Место","Ozon ID","Товар","Продавец","Период отчёта (дн.)","Оборот заказов за период (₽)",
       "Оборот на 30 дн. — оценка (₽)","ДРР Ozon за период (%)","ДРР к обороту на 30 дн. — оценка (%)",
       "Расход за период — оценка (₽)","Расход на 30 дн. — оценка (₽)","Средний расход за 7 дн. (₽)",
-      "Цена на сайте (₽)","CPC (₽)","Стратегия","CPO (%)","Дни CPC за период","Аналог"],
+      "Цена на сайте (₽)","Ставка за клик (₽)","Стратегия","Ставка за заказ (%)","Дни CPC за период",
+      "Учесть ставку конкурента","Тип товара","Показы всего","Посещения карточки","Заказано товаров (шт.)",
+      "Общий CTR (%)","Заказанные шт. на 100 визитов"],
     ...state.table.map(r => [
       r.rank, r.sku, r.name, r.seller, r.period, r.totals.turnover, r.totals.turnover30,
       percentage(r.totals.reportDrr), percentage(r.totals.drr30), r.totals.spend, r.totals.spend30, r.totals.spend7,
       r.price, r.cpc, r.strategy, percentage(r.cpo), r.goods?.days, isSelected(r) ? "Да" : "Нет",
+      r.sku === value("own") ? "Ваш товар" : "Конкурент", r.goods?.impressions, r.goods?.visits, r.goods?.units,
+      percentage(productFunnel(r.goods).ctr), percentage(productFunnel(r.goods).unitsPerVisit),
     ]),
   ];
   const csvEscape = item => {
@@ -1011,6 +1033,15 @@ for (const id of ["items","placement","cpc","min-cpc","goal-type","goal","ctr","
 }
 $("ref").addEventListener("change", updateReference);
 for (const id of ["ref-ctr","ref-cr","ref-price"]) $(id).addEventListener("input", renderScenario);
+$("use-competitor-funnel").addEventListener("click", () => {
+  const ref = state.table.find(row => row.sku === value("ref"));
+  const {ctr, unitsPerVisit} = productFunnel(ref?.goods);
+  if (ctr > 0 && ctr <= 1) setInput("ref-ctr", format(ctr * 100, 4));
+  if (ref?.cpo > 0 && unitsPerVisit != null && unitsPerVisit <= 1) {
+    setInput("ref-cr", format(unitsPerVisit * 100, 4));
+  }
+  renderScenario();
+});
 $("use-scenario").addEventListener("click", () => {
   if (!state.scenario) return;
   setInput("cpc", state.scenario);

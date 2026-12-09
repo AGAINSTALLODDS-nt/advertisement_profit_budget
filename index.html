@@ -23,6 +23,8 @@ details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}summar
 
 .workspace-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(332px,1fr);gap:16px;align-items:start}
 .workspace-grid .panel{padding:16px}.workspace-grid .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.price-adjustment{flex:1 1 270px;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.price-adjustment .field{margin-top:7px;max-width:180px}
 .workspace-grid .plan{display:grid;grid-template-columns:1fr;gap:14px}.workspace-grid .table-wrap{max-height:min(65vh,690px)}
 .compact-table{table-layout:fixed}.compact-table th,.compact-table td{padding:8px 6px}.compact-table th{white-space:normal}
 .compact-table td.name{min-width:0;max-width:none;overflow-wrap:anywhere}.compact-table td.num{white-space:normal}
@@ -60,8 +62,8 @@ dialog::backdrop{background:#14224988}.dialog-head{position:sticky;top:0;display
 <section class="panel" aria-labelledby="data-heading">
 <div class="section-head"><div><h2 id="data-heading">Отчёты Ozon</h2><p class="small">Два файла XLSX. Браузер обрабатывает их локально.</p></div><button class="outline" type="button" id="demo">Учебный пример</button></div>
 <div class="uploads">
-<label class="upload"><strong>Видимость в поиске</strong><input type="file" id="upload-search" accept=".xlsx" aria-describedby="search-status"><span class="file-status small muted" id="search-status" aria-live="polite">Позиции, ставки, стратегии</span></label>
-<label class="upload"><strong>Товары на Ozon</strong><input type="file" id="upload-goods" accept=".xlsx" aria-describedby="goods-status"><span class="file-status small muted" id="goods-status" aria-live="polite">Сумма заказов, ДРР, посещения</span></label>
+<label class="upload"><strong>Видимость в поиске · снимок за 1 день</strong><input type="file" id="upload-search" accept=".xlsx" aria-describedby="search-status"><span class="file-status small muted" id="search-status" aria-live="polite">Позиции, ставки, стратегии</span></label>
+<label class="upload"><strong>Товары на Ozon · 28 дней</strong><input type="file" id="upload-goods" accept=".xlsx" aria-describedby="goods-status"><span class="file-status small muted" id="goods-status" aria-live="polite">Сумма заказов, ДРР, посещения</span></label>
 </div><p class="small" id="dataset" aria-live="polite"></p>
 </section>
 <div class="workspace-grid">
@@ -69,8 +71,11 @@ dialog::backdrop{background:#14224988}.dialog-head{position:sticky;top:0;display
 <div class="section-head"><div><h2 id="competitor-heading">Конкуренты в выдаче</h2><p>Ориентир для бюджета — медиана доступных ставок в этом диапазоне.</p></div><div class="actions"><button type="button" id="export" class="outline">Скачать CSV</button><a href="#budget" class="button">К бюджету ↓</a></div></div>
 <div class="controls">
 <label class="field">Места с 1 по<input type="number" id="top" value="15" min="1" max="1000" step="1"></label>
-<label class="field">Дней в исходном отчёте<input type="number" id="period" min="1" max="366" step="1" placeholder="Из файла"></label>
-<label class="field" title="Отношение суммы по предельным ценам к сумме по ценам реализации">Поправка цен<input type="number" id="factor" value="1" min="0.01" step="0.01"></label>
+<details class="price-adjustment">
+<summary>Поправка цен для оценки расходов</summary>
+<p class="small" id="factor-help">Оборот в XLSX указан по ценам реализации, а ДРР Ozon рассчитан по предельным ценам. Если известны обе суммы за период, введите их отношение: сумма по предельным ценам ÷ оборот по ценам реализации. По умолчанию 1. Коэффициент 1,10 увеличивает только оценку расходов на 10%.</p>
+<label class="field">Коэффициент<input type="text" inputmode="decimal" id="factor" value="1" aria-describedby="factor-help"></label>
+</details>
 </div>
 <div class="metrics" aria-live="polite">
 <div class="metric"><span>Совпадения по SKU</span><strong id="matching">—</strong><small>В выбранном диапазоне</small></div>
@@ -80,7 +85,7 @@ dialog::backdrop{background:#14224988}.dialog-head{position:sticky;top:0;display
 <p class="small table-context" id="table-context" hidden></p>
 <div class="table-wrap" tabindex="0" aria-label="Таблица конкурентов" id="table-wrap">
 <table class="compact-table"><colgroup><col style="width:5%"><col style="width:27%"><col style="width:13%"><col style="width:9%"><col style="width:13%"><col style="width:15%"><col style="width:18%"></colgroup>
-<thead><tr><th scope="col">Место</th><th scope="col">Товар</th><th scope="col" class="num">Оборот заказов</th><th scope="col" class="num">ДРР</th><th scope="col" class="num">Расходы на рекламу ≈</th><th scope="col" class="num">Воронка Ozon</th><th scope="col" class="num">Цена и ставки</th></tr></thead><tbody id="rows"></tbody></table>
+<thead><tr><th scope="col">Место</th><th scope="col">Товар</th><th scope="col" class="num">Оборот заказов</th><th scope="col" class="num">ДРР Ozon</th><th scope="col" class="num">Расходы на рекламу ≈</th><th scope="col" class="num">Воронка Ozon</th><th scope="col" class="num">Цена и ставки<br><small>Снимок за 1 день</small></th></tr></thead><tbody id="rows"></tbody></table>
 </div>
 <p class="small table-note" id="table-note">Загрузите два отчёта или откройте пример.</p>
 </section>
@@ -141,7 +146,7 @@ dialog::backdrop{background:#14224988}.dialog-head{position:sticky;top:0;display
 <section class="panel" id="method" aria-labelledby="method-heading">
 <div class="section-head"><div><h2 id="method-heading">Методика и справки Ozon</h2><p class="small">Проверены 9 декабря 2026 года. Доступность стратегий, минимальные ставки и тарифы сверяйте в кабинете.</p></div></div>
 <div class="method small">
-<article><h3>Оборот, ДРР и оценка расходов</h3><p>Оборот — «Заказано на сумму» из отчёта, включая отмены и возвраты. ДРР Ozon относится ко всему периоду этого отчёта. Оценка расходов за период = оборот × ДРР Ozon × поправка цен. Поправка равна отношению суммы по предельным ценам к сумме по ценам реализации. По умолчанию она равна 1.</p><p>Для пересчёта на 30 дней умножаем и оборот, и расходы на 30 ÷ дней отчёта. ДРР к обороту за 30 дней = расходы за 30 дней ÷ оборот за 30 дней. Средний расход за 7 дней = расход за период × 7 ÷ дней отчёта. «Дни CPC» показывает активность оплаты за клик, а ставки и стратегии взяты из снимка выдачи.</p><a href="https://docs.ozon.ru/global/analytics/analytics-and-metrics/products-in-search-results/searching-result-impact/" target="_blank" rel="noopener noreferrer">Ozon · Видимость в поиске</a></article>
+<article><h3>Оборот, ДРР и оценка расходов</h3><p>Оборот — «Заказано на сумму» из отчёта «Товары на Ozon», включая отмены и возвраты. Оборот и ДРР Ozon берём за 28 дней. Оценка расходов за период = оборот × ДРР Ozon × поправка цен. Поправка равна отношению суммы по предельным ценам к обороту по ценам реализации. По умолчанию она равна 1.</p><p>Средний недельный расход — четверть оценки за 28 дней. Дни с оплатой за клик показывают активность за период отчёта. Место, цена, ставки и стратегия взяты из однодневного снимка выдачи.</p><a href="https://docs.ozon.ru/global/analytics/analytics-and-metrics/products-in-search-results/searching-result-impact/" target="_blank" rel="noopener noreferrer">Ozon · Видимость в поиске</a></article>
 <article><h3>Недельный бюджет CPC</h3><p>Для цели в заказах делим заказы на CR и умножаем на плановый CPC. Для цели в показах умножаем показы на CTR и CPC. Минимальный лимит — 2 000 ₽ на товар. Средний дневной ориентир — недельный лимит ÷ 7. При достаточности 100% и расходе ниже 15% от недельного лимита за день Ozon рекомендует проверить ставку и привлекательность карточки.</p><a href="https://docs.ozon.ru/global/promotion/product-promotions/pay-per-click/weekly-budget/" target="_blank" rel="noopener noreferrer">Ozon · Недельный бюджет</a></article>
 <article><h3>Оплата за клик и стратегии</h3><p>В «Средней стоимости клика» вы задаёте среднюю ставку. Автостратегия оптимизирует число кликов в рамках бюджета. «Целевой расход» подбирает ставки под ДРР кампании в поиске и рекомендациях. Ozon указывает порог от 5% и обучение примерно на первых пяти заказах. «Вывод в топ» работает в поиске.</p><a href="https://docs.ozon.ru/global/promotion/product-promotions/pay-per-click/item-rate/" target="_blank" rel="noopener noreferrer">Ozon · Ставки и стратегии</a> · <a href="https://t.me/ozonmarketplace/3171" target="_blank" rel="noopener noreferrer">Обновление целевого ДРР</a></article>
 <article><h3>Размещения и конкурентная ставка</h3><p>«Поиск и рекомендации» добавляет показы в карточках, корзине и на странице оплаченного заказа. Минимальная ставка зависит от категории, цены и размещения. Конкурентную ставку Ozon считает по аукционам товара за последние 7 дней, а при отсутствии истории использует данные категории. Введите её вручную для расчёта, если она доступна в кабинете.</p><a href="https://docs.ozon.ru/global/promotion/product-promotions/pay-per-click/launch-promotion/" target="_blank" rel="noopener noreferrer">Ozon · Размещения</a> · <a href="https://docs.ozon.ru/global/promotion/product-promotions/pay-per-click/item-rate/" target="_blank" rel="noopener noreferrer">Конкурентная ставка</a></article>
@@ -552,15 +557,9 @@ function promotionTotals(product, reportDays, priceFactor) {
   const reportDrr = product?.drr ?? null;
   const spend = turnover != null && reportDrr != null && priceFactor != null ?
     turnover * reportDrr * priceFactor : null;
-  const perDay = amount => reportDays ? ratio(amount, reportDays) : null;
-  const dailyTurnover = perDay(turnover);
-  const dailySpend = perDay(spend);
-  const turnover30 = dailyTurnover == null ? null : dailyTurnover * 30;
-  const spend30 = dailySpend == null ? null : dailySpend * 30;
   return {
-    turnover, reportDrr, spend, turnover30, spend30,
-    spend7:dailySpend == null ? null : dailySpend * 7,
-    drr30:ratio(spend30, turnover30),
+    turnover, reportDrr, spend,
+    spend7:spend == null ? null : spend * 7 / reportDays,
   };
 }
 
@@ -585,6 +584,7 @@ const escapeHtml = text => String(text ?? "").replace(/[&<>"']/g, char =>
 const initialLabels = {search:"Позиции, ставки, стратегии", goods:"Сумма заказов, ДРР, посещения"};
 const minPerItem = 2000;
 const minOrderFee = 5;
+const goodsReportDays = 28;
 const state = {
   search:null, goods:null, demo:false, table:[], bids:[], ownSku:"", reference:null,
   pendingTokens:{search:0, goods:0}, priorGoal:"clicks",
@@ -654,7 +654,6 @@ function loadDemo() {
   setSourceStatus("search", "Учебный пример · вымышленные позиции");
   setSourceStatus("goods", "Учебный пример · вымышленные данные за 28 дней");
   setInput("top", 15);
-  setInput("period", 28);
   setInput("factor", 1);
   rebuildProducts();
   chooseOwn("100000");
@@ -670,7 +669,6 @@ async function loadFile(kind, file) {
     clearOwnFunnelEstimate();
     setSourceStatus("search", initialLabels.search);
     setSourceStatus("goods", initialLabels.goods);
-    setInput("period", "");
     rebuildProducts();
   }
   const token = ++state.pendingTokens[kind];
@@ -689,10 +687,7 @@ async function loadFile(kind, file) {
       throw new Error("Файл не удалось прочитать как XLSX.");
     }
     state[kind] = report;
-    if (kind === "goods") {
-      setInput("period", report.metadata.period);
-      clearOwnFunnelEstimate();
-    }
+    if (kind === "goods") clearOwnFunnelEstimate();
     rebuildProducts();
     setSourceStatus(kind, file.name + " · строк " + format(report.rows.length));
   } catch (error) {
@@ -703,17 +698,16 @@ async function loadFile(kind, file) {
 }
 function renderTable() {
   const limit = topLimit();
-  const dayCount = positive(value("period"));
-  const period = Number.isInteger(dayCount) ? dayCount : null;
-  const reportPeriodLabel = period ? period + " дн." : "отчёт";
   const factor = positive(value("factor"));
   const recent = state.search?.metadata ?? {};
   const history = state.goods?.metadata ?? {};
+  const period = history.period ?? goodsReportDays;
+  const reportPeriodLabel = period + " дн.";
   const searchContext = [
-    recent.query && "«" + recent.query + "»", recent.region, recent.date && "выдача " + recent.date,
+    recent.query && "«" + recent.query + "»", recent.region,
+    state.search && "снимок выдачи за 1 день" + (recent.date ? " · " + recent.date : ""),
   ].filter(Boolean);
-  if (history.date) searchContext.push("отчёт по товарам " + history.date);
-  if (period) searchContext.push(format(period) + " дн.");
+  if (state.goods) searchContext.push("товары за " + reportPeriodLabel);
   if (state.demo) searchContext.unshift("Вымышленные данные");
   set("dataset", searchContext.join(" · "));
   state.table = (state.search?.rows ?? []).filter(row => row.rank != null && row.rank <= limit)
@@ -740,8 +734,8 @@ function renderTable() {
   $("export").disabled = !hasRows;
   show("table-wrap", hasRows);
   show("table-context", hasRows && state.goods != null);
-  set("table-context", "Оборот из отчёта включает отмены и возвраты. ДРР Ozon указан за период отчёта. " +
-    "Для пересчёта на 30 дней используется средний дневной темп. Расходы на рекламу оценочные. " +
+  set("table-context", "Оборот, ДРР и воронка — за " + reportPeriodLabel + " Оборот включает отмены и возвраты. " +
+    "Расходы на рекламу оценочные. " +
     "Воронка Ozon за период отчёта: общий CTR — посещения ÷ все показы, штуки на визит — заказанные товары ÷ посещения.");
 
   const financeLine = (amount, label) => '<div class="finance-line"><strong>' + amount +
@@ -751,7 +745,7 @@ function renderTable() {
     const hasGoods = row.goods != null;
     const productSource = own ? " · Ваш товар" : " · Конкурент";
     const matchStatus = row.goods === null ? " · Дубликат SKU" :
-      !hasGoods && state.goods ? " · Без совпадения" : "";
+      !hasGoods && state.goods ? " · SKU не найден в «Товары на Ozon»" : "";
     const productName = escapeHtml(row.name);
     const productTitle = state.demo ? "<strong>" + productName + "</strong>" :
       '<a target="_blank" rel="noopener noreferrer" href="https://www.ozon.ru/product/' +
@@ -766,13 +760,10 @@ function renderTable() {
     const product = productTitle + "<small>" +
       escapeHtml([row.sku, row.seller, row.delivery].filter(Boolean).join(" · ") + productSource + matchStatus) + "</small>" + funnelActions;
     const totals = row.totals;
-    const turnoverCell = totals.turnover == null ? "—" : financeLine(rub(totals.turnover), reportPeriodLabel) +
-      (period === 30 || totals.turnover30 == null ? "" : financeLine("≈ " + rub(totals.turnover30), "30 дн."));
-    const drrCell = totals.reportDrr == null ? "—" : financeLine(pct(totals.reportDrr), "Ozon · " + reportPeriodLabel) +
-      (totals.drr30 == null ? "" : financeLine("≈ " + pct(totals.drr30), "к обороту · 30 дн."));
+    const turnoverCell = totals.turnover == null ? "—" : financeLine(rub(totals.turnover), reportPeriodLabel);
+    const drrCell = totals.reportDrr == null ? "—" : financeLine(pct(totals.reportDrr), reportPeriodLabel);
     const spendCell = totals.spend == null ? "—" : financeLine(rub(totals.spend), reportPeriodLabel) +
-      (period === 30 || totals.spend30 == null ? "" : financeLine(rub(totals.spend30), "30 дн.")) +
-      (period === 7 || totals.spend7 == null ? "" : financeLine(rub(totals.spend7), "7 дн."));
+      (period === 7 ? "" : financeLine(rub(totals.spend7), "среднее за 7 дн."));
     const {ctr, unitsPerVisit, recommendationImpressions} = productFunnel(row.goods);
     const funnelCell = (ctr == null ? "" : financeLine(pct(ctr), "общий CTR")) +
       (unitsPerVisit == null ? "" : financeLine(format(unitsPerVisit * 100, 2), "шт. на 100 визитов")) +
@@ -789,11 +780,9 @@ function renderTable() {
   if (!state.search) notes.push("Загрузите отчёт по выдаче или откройте пример.");
   else if (!hasRows) notes.push("В выбранном диапазоне нет товаров с позицией.");
   if (!state.goods && hasRows) notes.push("Загрузите отчёт «Товары на Ozon» для оценки расходов.");
-  if (state.goods && !period) notes.push("Укажите количество дней в отчёте для пересчёта на 7 и 30 дней.");
-  if (history.period && period && history.period !== period) {
-    notes.push("В файле указан период " + history.period + " дн. Для пересчёта используется введённое значение " + period + " дн.");
-  }
+  if (period !== goodsReportDays) notes.push("В загруженном отчёте указан период " + reportPeriodLabel + " Расходы рассчитаны по этому периоду.");
   if (!factor) notes.push("Поправка цен должна быть больше нуля.");
+  else if (factor !== 1) notes.push("К оценке расходов применена поправка цен ×" + format(factor, 4) + ".");
   if (duplicates) notes.push("Строки с дубликатами SKU в отчёте по товарам: " + duplicates + ". Для них расход не рассчитан.");
   if (cpcZero) notes.push("SKU с 0 днями CPC при ненулевом ДРР: " + cpcZero + ".");
   if (spendRows.length) notes.push("Медиана расходов рассчитана по совпавшим SKU конкурентов в диапазоне.");
@@ -1131,25 +1120,26 @@ function render() {
 }
 function downloadCsv() {
   const percentage = rate => rate == null ? null : rate * 100;
+  const snapshotDate = state.search?.metadata?.date;
   const lines = [
     ["Место","Ozon ID","Товар","Продавец","Период отчёта (дн.)","Оборот заказов за период (₽)",
-      "Оборот на 30 дн. — оценка (₽)","ДРР Ozon за период (%)","ДРР к обороту на 30 дн. — оценка (%)",
-      "Расход за период — оценка (₽)","Расход на 30 дн. — оценка (₽)","Средний расход за 7 дн. (₽)",
+      "ДРР Ozon за период (%)","Расход за период — оценка (₽)","Средний расход за 7 дн. (₽)",
       "Цена на сайте (₽)","Ставка за клик (₽)","Стратегия","Ставка за заказ (%)","Дни CPC за период",
       "Выбранный ориентир","Тип товара","Показы всего","Посещения карточки","Заказано товаров (шт.)",
       "Общий CTR (%)","Заказанные шт. на 100 визитов","Показы в поиске и каталоге",
       "Показы в рекомендациях (оценка)","Конверсия из показа в заказ (%)",
       "Конверсия из поиска и каталога в корзину (%)","Конверсия из карточки в корзину (%)",
-      "Добавления из карточки (оценка)","Доля выкупа (%)","Выкуплено товаров (оценка)"],
+      "Добавления из карточки (оценка)","Доля выкупа (%)","Выкуплено товаров (оценка)","Дата снимка выдачи (1 день)"],
     ...state.table.map(r => [
-      r.rank, r.sku, r.name, r.seller, r.period, r.totals.turnover, r.totals.turnover30,
-      percentage(r.totals.reportDrr), percentage(r.totals.drr30), r.totals.spend, r.totals.spend30, r.totals.spend7,
+      r.rank, r.sku, r.name, r.seller, state.goods ? r.period : null, r.totals.turnover,
+      percentage(r.totals.reportDrr), r.totals.spend, r.totals.spend7,
       r.price, r.cpc, r.strategy, percentage(r.cpo), r.goods?.days, r.sku === state.reference ? "Да" : "Нет",
       r.sku === state.ownSku ? "Ваш товар" : "Конкурент", r.goods?.impressions, r.goods?.visits, r.goods?.units,
       percentage(productFunnel(r.goods).ctr), percentage(productFunnel(r.goods).unitsPerVisit),
       r.goods?.searchImpressions, productFunnel(r.goods).recommendationImpressions,
       percentage(r.goods?.impressionOrder), percentage(r.goods?.searchCart), percentage(r.goods?.cardCart),
       estimateCount(r.goods?.visits, r.goods?.cardCart), percentage(r.goods?.buyout), estimateCount(r.goods?.units, r.goods?.buyout),
+      snapshotDate,
     ]),
   ];
   const csvEscape = item => {
@@ -1170,7 +1160,6 @@ $("upload-search").addEventListener("change", event => loadFile("search", event.
 $("upload-goods").addEventListener("change", event => loadFile("goods", event.target.files[0]));
 $("demo").addEventListener("click", loadDemo);
 $("top").addEventListener("change", render);
-$("period").addEventListener("input", render);
 $("factor").addEventListener("input", render);
 $("own-search").addEventListener("input", renderOwnSearch);
 $("own-form").addEventListener("submit", event => {

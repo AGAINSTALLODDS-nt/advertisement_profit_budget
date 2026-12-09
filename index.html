@@ -50,6 +50,13 @@ dialog::backdrop{background:#14224988}.dialog-head{position:sticky;top:0;display
 @media(max-width:1180px){.compact-table{min-width:745px}}
 @media(max-width:1060px){.workspace-grid{grid-template-columns:1fr}.workspace-grid .table-wrap{max-height:550px}}
 @media(max-width:570px){.workspace-grid .panel{padding:12px}.dialog-body{padding:6px}.dialog-head{padding:9px}.dialog-table th,.dialog-table td{padding:5px 3px;font-size:.74rem}.dialog-table .metric-inset{padding-left:6px}}
+.report-upload-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.campaign-topline{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.campaign-topline .field{max-width:510px}.campaign-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.campaign-facts .metric strong{font-size:clamp(1rem,1.8vw,1.35rem)}.campaign-details dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 16px}
+.campaign-details dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0;gap:8px}.campaign-details dd{margin:0;text-align:right;font-weight:650}
+@media(max-width:900px){.report-upload-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.campaign-facts{grid-template-columns:repeat(3,minmax(0,1fr))}.campaign-details dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.report-upload-grid{grid-template-columns:1fr}.campaign-facts,.campaign-details dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -60,11 +67,23 @@ dialog::backdrop{background:#14224988}.dialog-head{position:sticky;top:0;display
 </div></header>
 <main class="wrap">
 <section class="panel" aria-labelledby="data-heading">
-<div class="section-head"><div><h2 id="data-heading">Отчёты Ozon</h2><p class="small">Два файла XLSX. Браузер обрабатывает их локально.</p></div><button class="outline" type="button" id="demo">Учебный пример</button></div>
-<div class="uploads">
+<div class="section-head"><div><h2 id="data-heading">Отчёты Ozon</h2><p class="small">Загрузите XLSX. Браузер обрабатывает их локально.</p></div><button class="outline" type="button" id="demo">Учебный пример</button></div>
+<div class="uploads report-upload-grid">
 <label class="upload"><strong>Видимость в поиске · снимок за 1 день</strong><input type="file" id="upload-search" accept=".xlsx" aria-describedby="search-status"><span class="file-status small muted" id="search-status" aria-live="polite">Позиции, ставки, стратегии</span></label>
 <label class="upload"><strong>Товары на Ozon · 28 дней</strong><input type="file" id="upload-goods" accept=".xlsx" aria-describedby="goods-status"><span class="file-status small muted" id="goods-status" aria-live="polite">Сумма заказов, ДРР, посещения</span></label>
+<label class="upload"><strong>Рекламная кампания · отчёт по товарам</strong><input type="file" id="upload-campaign" accept=".xlsx" aria-describedby="campaign-status"><span class="file-status small muted" id="campaign-status" aria-live="polite">Показы, клики, расход и продажи из рекламы</span></label>
 </div><p class="small" id="dataset" aria-live="polite"></p>
+</section>
+<section class="panel" id="campaign-panel" aria-labelledby="campaign-heading" hidden>
+<div class="campaign-topline"><div><h2 id="campaign-heading">Факт рекламной кампании</h2><p id="campaign-period" class="small"></p></div><div class="actions">
+<label class="field" id="campaign-picker-label">Товар кампании<select id="campaign-sku"></select></label>
+<button type="button" class="outline" id="remove-campaign">Убрать отчёт</button></div></div>
+<p class="small" id="campaign-total"></p>
+<p class="small notice" id="campaign-mismatch" hidden></p>
+<div class="campaign-facts" id="campaign-facts"></div>
+<p id="campaign-reading" class="small"></p>
+<p id="campaign-check" class="small"></p>
+<details class="campaign-details"><summary>Данные по SKU и продажам моделей</summary><dl id="campaign-extra" class="small"></dl></details>
 </section>
 <div class="workspace-grid">
 <section class="panel" id="competitors" aria-labelledby="competitor-heading">
@@ -108,12 +127,13 @@ dialog::backdrop{background:#14224988}.dialog-head{position:sticky;top:0;display
 <label class="field" id="placement-field">Размещение<select id="placement"><option value="search">Поиск</option><option value="both">Поиск и рекомендации</option></select></label>
 <label class="field" id="cpc-field">Ваша плановая цена клика, ₽<input id="cpc" type="text" inputmode="decimal" placeholder="Из отчёта или кабинета"><small id="cpc-hint"></small></label>
 <label class="field" id="min-cpc-field">Мин. ставка из кабинета, ₽<input id="min-cpc" type="text" inputmode="decimal" placeholder="Если известна"></label>
-<label class="field">Цель на неделю<select id="goal-type"><option value="clicks">Клики</option><option value="orders">Заказы</option><option value="views">Показы</option></select></label>
-<label class="field">Цель на карточку<input id="goal" type="text" inputmode="numeric" value="100"></label>
-<label class="field" id="ctr-field">CTR рекламы вашего товара, %<input id="ctr" type="text" inputmode="decimal" placeholder="Клики ÷ показы"></label>
-<label class="field" id="cr-field">CR рекламы вашего товара, %<input id="cr" type="text" inputmode="decimal" placeholder="Заказы ÷ клики"></label>
-<label class="field" id="price-field">Выручка за заказ, ₽<input id="price" type="text" inputmode="decimal" placeholder="Для расчёта ДРР"></label>
-<label class="field">Маржа с заказа, ₽<input id="margin" type="text" inputmode="decimal" placeholder="До рекламы"></label>
+<label class="field">Цель на неделю<select id="goal-type"><option value="pace" hidden>Сохранить темп кампании</option><option value="clicks" selected>Клики</option><option value="orders">Заказы</option><option value="views">Показы</option></select></label>
+<label class="field" id="goal-field">Цель на карточку<input id="goal" type="text" inputmode="numeric" value="100"></label>
+<label class="field" id="ctr-field">CTR рекламы вашего товара, %<input id="ctr" type="text" inputmode="decimal" placeholder="Клики ÷ показы"><small id="ctr-hint"></small></label>
+<label class="field" id="cr-field"><span id="cr-label">CR рекламы вашего товара, %</span><input id="cr" type="text" inputmode="decimal"><small id="cr-hint"></small></label>
+<label class="field" id="price-field"><span id="price-label">Выручка за заказ, ₽</span><input id="price" type="text" inputmode="decimal" placeholder="Для расчёта ДРР"><small id="price-hint"></small></label>
+<label class="field"><span id="margin-label">Маржа с заказа, ₽</span><input id="margin" type="text" inputmode="decimal" placeholder="До рекламы"><small id="margin-hint"></small></label>
+<label class="field" id="buyout-field" hidden>Доля выкупа для расчёта, %<input id="buyout" type="text" inputmode="decimal"><small id="buyout-hint"></small></label>
 <label class="field" id="drr-field">Целевой ДРР CPC, %<input id="target-drr" type="text" inputmode="decimal" placeholder="Из настроек кампании"></label>
 <label class="field" id="cpo-field">Ставка за заказ, %<input id="cpo" type="text" inputmode="decimal" placeholder="Из кабинета"></label>
 <label class="field" id="cpo-base-field">База начисления CPO, ₽<input id="cpo-base" type="text" inputmode="decimal" placeholder="Цена без скидок по акциям"></label>
@@ -146,6 +166,7 @@ dialog::backdrop{background:#14224988}.dialog-head{position:sticky;top:0;display
 <section class="panel" id="method" aria-labelledby="method-heading">
 <div class="section-head"><div><h2 id="method-heading">Методика и справки Ozon</h2><p class="small">Проверены 9 декабря 2026 года. Доступность стратегий, минимальные ставки и тарифы сверяйте в кабинете.</p></div></div>
 <div class="method small">
+<article><h3>Факт кампании и прогноз</h3><p>Кампания связывается по точному SKU. CTR = рекламные клики ÷ показы. CPC = расход с НДС ÷ клики. Для бюджета используем продажи выбранного SKU: CR = проданные штуки ÷ клики, стоимость продажи = расход ÷ проданные штуки. Продажи моделей учитываем отдельно в рекламном ДРР Ozon. ДРР из отчёта сохраняем с его исходным знаменателем.</p><p>Темп за неделю = результат за период × 7 ÷ длительность выгрузки. Маржа после рекламы — оценка по доле выкупа и введённой марже до рекламы. Оплаченные заказы могут остаться в статистике после отмены или возврата. Учитывайте окно атрибуции Ozon и используйте одну базу НДС для затрат и маржи.</p><a href="https://docs.ozon.ru/global/promotion/product-promotions/pay-per-click/view-results/" target="_blank" rel="noopener noreferrer">Ozon · Результаты кампании и атрибуция</a></article>
 <article><h3>Оборот, ДРР и оценка расходов</h3><p>Оборот — «Заказано на сумму» из отчёта «Товары на Ozon», включая отмены и возвраты. Оборот и ДРР Ozon берём за 28 дней. Оценка расходов за период = оборот × ДРР Ozon × поправка цен. Поправка равна отношению суммы по предельным ценам к обороту по ценам реализации. По умолчанию она равна 1.</p><p>Средний недельный расход — четверть оценки за 28 дней. Дни с оплатой за клик показывают активность за период отчёта. Место, цена, ставки и стратегия взяты из однодневного снимка выдачи.</p><a href="https://docs.ozon.ru/global/analytics/analytics-and-metrics/products-in-search-results/searching-result-impact/" target="_blank" rel="noopener noreferrer">Ozon · Видимость в поиске</a></article>
 <article><h3>Недельный бюджет CPC</h3><p>Для цели в заказах делим заказы на CR и умножаем на плановый CPC. Для цели в показах умножаем показы на CTR и CPC. Минимальный лимит — 2 000 ₽ на товар. Средний дневной ориентир — недельный лимит ÷ 7. При достаточности 100% и расходе ниже 15% от недельного лимита за день Ozon рекомендует проверить ставку и привлекательность карточки.</p><a href="https://docs.ozon.ru/global/promotion/product-promotions/pay-per-click/weekly-budget/" target="_blank" rel="noopener noreferrer">Ozon · Недельный бюджет</a></article>
 <article><h3>Оплата за клик и стратегии</h3><p>В «Средней стоимости клика» вы задаёте среднюю ставку. Автостратегия оптимизирует число кликов в рамках бюджета. «Целевой расход» подбирает ставки под ДРР кампании в поиске и рекомендациях. Ozon указывает порог от 5% и обучение примерно на первых пяти заказах. «Вывод в топ» работает в поиске.</p><a href="https://docs.ozon.ru/global/promotion/product-promotions/pay-per-click/item-rate/" target="_blank" rel="noopener noreferrer">Ozon · Ставки и стратегии</a> · <a href="https://t.me/ozonmarketplace/3171" target="_blank" rel="noopener noreferrer">Обновление целевого ДРР</a></article>
@@ -431,6 +452,25 @@ const fields = {
     cpo: [/^(?:ставка )?оплата за заказ$/, /^ставка за заказ$/],
     price: [/^цена на сайте(?: \(.*\))?$/],
     delivery: [/^срок доставки$/],
+    status: [/^статус$/],
+  },
+  campaign: {
+    sku: [/^(?:sku|id товара|ozon id)$/],
+    name: [/^(?:название|наименование) товара$/],
+    price: [/^предельная цена(?:,? ₽)?$/],
+    impressions: [/^показы$/],
+    clicks: [/^клики$/],
+    ctr: [/^ctr(?:,? ?%)?$/],
+    carts: [/^(?:добавления в корзину|в корзину)$/],
+    cpc: [/^средняя стоимость клика(?:,? ₽)?$/],
+    spend: [/^расход(?:,? ₽)?(?:,? с ндс)?$/],
+    units: [/^продано товаров(?:,? (?:шт\.?|штук))?$/],
+    sales: [/^продажи в продвижении(?:,? ₽)?$/],
+    modelUnits: [/^продано товаров модели$/],
+    modelSales: [/^продажи в продвижении с заказов модели(?:,? ₽)?$/],
+    adDrr: [/^дрр в продвижении(?:,? ?%)?$/],
+    totalDrr: [/^(?:общий )?дрр(?:,? ?%)?$/],
+    added: [/^дата добавления$/],
   },
   goods: {
     sku: [/^(?:id товара|ozon id|sku|sku ozon|ozon sku)$/],
@@ -441,6 +481,10 @@ const fields = {
     orders: [/^заказано товаров(?:,? (?:шт\.?|штук))?$/],
     drr: [/^дрр(?:,?\s*%)?$/],
     days: [/^дней с продвижением$/],
+    rank: [/^позиция в поиске(?: \(pro\))?$/],
+    stock: [/^остаток на конец периода(?:, штуки)?$/],
+    daysOut: [/^дней без остатков$/],
+    priceIndex: [/^индекс цен(?: \(pro\))?$/],
     impressions: [/^показы всего$/],
     searchImpressions: [/^показы в поиске и каталоге$/],
     impressionOrder: [/^конверсия из показа в заказ$/],
@@ -461,6 +505,8 @@ function extractMetadata(rows) {
   const metadata = {};
   for (const row of rows) {
     const [label, following] = row;
+    const campaign = /кампания по продвижению товаров №\s*(\d+)/i.exec(clean(label));
+    if (campaign) metadata.campaignId = campaign[1];
     const match = /^(.*?):\s*(.*)$/.exec(clean(label));
     if (!match) continue;
     const value = match[2] || clean(following);
@@ -473,6 +519,22 @@ function extractMetadata(rows) {
       case "период отчета, дней":
       case "период":
         if (/^\d+(?:\s*д(?:ня|ней|ень)?)?$/i.test(value)) metadata.period = positive(parseInt(value, 10));
+        else {
+          const interval = /^(\d{2}\.\d{2}\.\d{4})\s*[-–—]\s*(\d{2}\.\d{2}\.\d{4})$/.exec(value);
+          if (!interval) break;
+          const [, start, end] = interval;
+          const utc = text => {
+            const [day, month, year] = text.split(".").map(Number);
+            const date = new Date(Date.UTC(year, month - 1, day));
+            return date.getUTCDate() === day && date.getUTCMonth() === month - 1 && date.getUTCFullYear() === year ? +date : null;
+          };
+          const first = utc(start);
+          const last = utc(end);
+          if (first != null && last != null && last >= first) {
+            metadata.period = (last - first) / 86400000 + 1;
+            metadata.interval = start + " — " + end;
+          }
+        }
         break;
     }
   }
@@ -492,16 +554,19 @@ function parseReport(buffer, kind) {
       ]));
       const has = field => columns[field] >= 0;
       const isSearch = kind === "search";
-      const header = isSearch ? has("sku") && has("rank") && (has("cpc") || has("cpo")) :
+      const isCampaign = kind === "campaign";
+      const header = isCampaign ? ["sku", "impressions", "clicks", "spend", "units", "sales"].every(has) :
+        isSearch ? has("sku") && has("rank") && (has("cpc") || has("cpo")) :
         (has("sku") || has("link")) && has("ordersValue") && has("drr");
       if (!header) continue;
       foundHeader = true;
       // Some Ozon exports format percentage-point values as Excel percentages.
-      const buyoutInPercentPoints = !isSearch && has("buyout") && rows.slice(i + 1).some(row => {
+      const buyoutInPercentPoints = kind === "goods" && has("buyout") && rows.slice(i + 1).some(row => {
         const amount = row[columns.buyout];
         return typeof amount === "number" && amount > 1 && amount <= 100;
       });
       const parsed = [];
+      let total;
       for (let j = i + 1; j < rows.length; j++) {
         const get = field => rows[j][columns[field]];
         const getFormat = field => {
@@ -511,17 +576,30 @@ function parseReport(buffer, kind) {
           return (sheet["!data"]?.[r]?.[c] ?? sheet[XLSX.utils.encode_cell({r,c})])?.z;
         };
         const sku = skuFrom(get("sku")) || skuFrom(get("link"));
-        if (!sku) continue;
+        const isTotal = isCampaign && ["всего", "итого"].includes(key(get("sku")));
+        if (!sku && !isTotal) continue;
         const name = clean(get("name")) || "Товар " + sku;
         const seller = clean(get("seller"));
         const price = positive(get("price"));
-        if (isSearch) {
+        if (isCampaign) {
+          const amount = field => nonnegative(get(field));
+          const rate = field => percent(get(field), getFormat(field));
+          const stats = {
+            sku, name, price, impressions:amount("impressions"), clicks:amount("clicks"), carts:amount("carts"),
+            cpc:amount("cpc"), ctr:rate("ctr"), spend:amount("spend"), units:amount("units"), sales:amount("sales"),
+            modelUnits:amount("modelUnits"), modelSales:amount("modelSales"), adDrr:rate("adDrr"),
+            totalDrr:rate("totalDrr"), added:clean(get("added")),
+          };
+          if (isTotal) total = stats;
+          else parsed.push(stats);
+        } else if (isSearch) {
           const rankValue = positive(get("rank"));
           const rank = Number.isInteger(rankValue) ? rankValue : null;
           if (!rank && !dash(get("rank")) && clean(get("rank"))) continue;
           parsed.push({
             sku, name, seller, price, rank, cpc:positive(get("cpc")), strategy:clean(get("strategy")),
             cpo:percent(get("cpo"), getFormat("cpo")), delivery:clean(get("delivery")),
+            status:clean(get("status")), auction:clean(get("cpc")),
           });
         } else {
           const cpcDays = /^(\d+)\s+из\s+\d+$/i.exec(clean(get("days")));
@@ -529,6 +607,8 @@ function parseReport(buffer, kind) {
             sku, name, seller, price, averagePrice:positive(get("averagePrice")),
             ordersValue:nonnegative(get("ordersValue")), drr:percent(get("drr"), getFormat("drr")),
             days:cpcDays ? Number(cpcDays[1]) : nonnegative(get("days")),
+            rank:positive(get("rank")), stock:nonnegative(get("stock")), daysOut:clean(get("daysOut")),
+            priceIndex:clean(get("priceIndex")),
             impressions:nonnegative(get("impressions")), visits:nonnegative(get("visits")),
             units:nonnegative(get("orders")),
             searchImpressions:nonnegative(get("searchImpressions")),
@@ -539,10 +619,13 @@ function parseReport(buffer, kind) {
           });
         }
       }
-      if (parsed.length) return {rows:parsed, metadata:extractMetadata(rows.slice(0, i))};
+      if (parsed.length) return {rows:parsed, total, metadata:extractMetadata(rows.slice(0, i))};
     }
   }
   if (foundHeader) throw new Error("Заголовки найдены, но в отчёте нет строк с Ozon ID.");
+  if (kind === "campaign") {
+    throw new Error("Не найдены столбцы SKU, показы, клики, расход и продажи. Выберите XLSX кампании «Отчёт по товарам».");
+  }
   throw new Error(kind === "search" ?
     "Не найдены столбцы позиции, ID товара и ставки. Выберите XLSX «Видимость в поиске»." :
     "Не найдены SKU или ссылка, сумма заказов и ДРР. Выберите XLSX «Товары на Ozon».");
@@ -581,15 +664,17 @@ const rub = (n, digits = 0) => n == null ? "—" : format(n, digits) + " ₽";
 const pct = n => n == null ? "—" : format(n * 100, 2) + "%";
 const escapeHtml = text => String(text ?? "").replace(/[&<>"']/g, char =>
   ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[char]));
-const initialLabels = {search:"Позиции, ставки, стратегии", goods:"Сумма заказов, ДРР, посещения"};
+const initialLabels = {search:"Позиции, ставки, стратегии", goods:"Сумма заказов, ДРР, посещения",
+  campaign:"Показы, клики, расход и продажи из рекламы"};
 const minPerItem = 2000;
 const minOrderFee = 5;
 const goodsReportDays = 28;
 const state = {
-  search:null, goods:null, demo:false, table:[], bids:[], ownSku:"", reference:null,
-  pendingTokens:{search:0, goods:0}, priorGoal:"clicks",
+  search:null, goods:null, campaign:null, demo:false, table:[], bids:[], ownSku:"", reference:null,
+  pendingTokens:{search:0, goods:0, campaign:0}, priorGoal:"clicks", goalEdited:false,
 };
 let goodsIndex = new Map();
+let campaignIndex = new Map();
 let products = new Map();
 
 function setSourceStatus(kind, text, isError = false) {
@@ -601,9 +686,10 @@ function topLimit() {
 }
 function rebuildProducts() {
   goodsIndex = indexGoods(state.goods?.rows ?? []);
+  campaignIndex = indexGoods(state.campaign?.rows ?? []);
   products = new Map((state.search?.rows ?? []).map(row => [row.sku, row]));
-  for (const [sku, row] of goodsIndex) {
-    if (row && !products.has(sku)) products.set(sku, row);
+  for (const index of [goodsIndex, campaignIndex]) {
+    for (const [sku, row] of index) if (row && !products.has(sku)) products.set(sku, row);
   }
 }
 function ownMatches(query) {
@@ -627,10 +713,17 @@ function renderOwnSearch() {
       '">Использовать SKU ' + sku + ' для ручного расчёта</button></li>' : "");
 }
 function chooseOwn(sku) {
+  if (state.ownSku && state.ownSku !== sku) clearSkuInputs();
   if (state.ownSku !== sku) clearOwnFunnelEstimate();
   state.ownSku = sku;
   setInput("own-search", "");
   render();
+}
+function clearSkuInputs() {
+  for (const id of ["ctr","cr","cpc","min-cpc","price","margin","buyout","cpo","cpo-base"]) {
+    setInput(id, "");
+    delete $(id).dataset.source;
+  }
 }
 function clearOwnFunnelEstimate() {
   for (const id of ["ctr", "cr"]) {
@@ -642,9 +735,18 @@ function clearOwnFunnelEstimate() {
 function referenceProduct() {
   return state.table.find(row => row.sku === state.reference);
 }
+function clearCampaignReport() {
+  state.pendingTokens.campaign++;
+  if (campaignIndex.get(state.ownSku)) clearSkuInputs();
+  for (const id of ["actual-limit","sufficiency","day-spend"]) setInput(id, "");
+  state.campaign = null;
+  setInput("upload-campaign", "");
+  setSourceStatus("campaign", initialLabels.campaign);
+}
 function loadDemo() {
   state.pendingTokens.search++;
   state.pendingTokens.goods++;
+  clearCampaignReport();
   state.search = DEMO.search;
   state.goods = DEMO.goods;
   state.demo = true;
@@ -686,7 +788,17 @@ async function loadFile(kind, file) {
       if (/^(Не найдены|Заголовки)/.test(error.message)) throw error;
       throw new Error("Файл не удалось прочитать как XLSX.");
     }
+    const previousCampaign = state.campaign;
+    const previouslyMatched = campaignIndex.get(state.ownSku);
     state[kind] = report;
+    if (kind === "campaign") {
+      if (!state.ownSku && report.rows.length === 1) state.ownSku = report.rows[0].sku;
+      if (!previouslyMatched && report.rows.some(row => row.sku === state.ownSku)) clearSkuInputs();
+      if (previousCampaign?.metadata?.campaignId !== report.metadata.campaignId) {
+        for (const id of ["actual-limit","sufficiency","day-spend"]) setInput(id, "");
+      }
+      clearOwnFunnelEstimate();
+    }
     if (kind === "goods") clearOwnFunnelEstimate();
     rebuildProducts();
     setSourceStatus(kind, file.name + " · строк " + format(report.rows.length));
@@ -716,12 +828,12 @@ function renderTable() {
       const goods = goodsIndex.get(row.sku);
       return {...row, goods, period, totals:promotionTotals(goods, period, factor)};
     });
-  if (state.reference === state.ownSku || !referenceProduct()) state.reference = null;
-  const eligible = state.table.filter(row => row.sku !== state.ownSku && row.cpc != null);
+  if (!referenceProduct() || belongsToSeller(referenceProduct())) state.reference = null;
+  const eligible = state.table.filter(row => !belongsToSeller(row) && row.cpc != null);
   const bids = [...new Map(eligible.map(row => [row.sku, row.cpc])).values()];
   state.bids = bids;
   const matches = state.table.filter(row => row.goods).length;
-  const spendRows = state.table.filter(row => row.sku !== state.ownSku).map(row => row.totals.spend7).filter(amount => amount != null);
+  const spendRows = state.table.filter(row => !belongsToSeller(row)).map(row => row.totals.spend7).filter(amount => amount != null);
   const cpcZero = state.table.filter(row => row.goods?.days === 0 && row.goods.drr > 0).length;
   const duplicates = state.table.filter(row => row.goods === null).length;
   const hasRows = state.table.length > 0;
@@ -743,7 +855,7 @@ function renderTable() {
   $("rows").innerHTML = state.table.map(row => {
     const own = row.sku === state.ownSku;
     const hasGoods = row.goods != null;
-    const productSource = own ? " · Ваш товар" : " · Конкурент";
+    const productSource = own ? " · Ваш товар" : belongsToSeller(row) ? " · Ваш продавец" : " · Конкурент";
     const matchStatus = row.goods === null ? " · Дубликат SKU" :
       !hasGoods && state.goods ? " · SKU не найден в «Товары на Ozon»" : "";
     const productName = escapeHtml(row.name);
@@ -751,7 +863,7 @@ function renderTable() {
       '<a target="_blank" rel="noopener noreferrer" href="https://www.ozon.ru/product/' +
       row.sku + '">' + productName + "</a>";
     const isReference = row.sku === state.reference;
-    const canReference = !own && (row.cpc != null || row.cpo > 0);
+    const canReference = !belongsToSeller(row) && (row.cpc != null || row.cpo > 0);
     const funnelActions = '<div class="funnel-actions"><button class="outline" type="button" data-funnel="' +
       row.sku + '" aria-haspopup="dialog">Воронка</button>' +
       (canReference ? '<button class="outline" type="button" data-reference="' + row.sku +
@@ -894,17 +1006,128 @@ function renderOwn() {
   const snapshot = (state.search?.rows ?? []).find(row => row.sku === sku);
   set("own-title", own ? own.name + " · " + sku : "SKU " + sku + " · ручной расчёт");
   const meta = [];
+  if (snapshot) {
+    meta.push(snapshot.rank == null ? "Без позиции в снимке" : "Позиция в снимке " + snapshot.rank);
+    if (snapshot.auction && snapshot.cpc == null && !dash(snapshot.auction)) meta.push(snapshot.auction);
+  }
   if (snapshot?.price) meta.push("Цена на сайте " + rub(snapshot.price, 2));
   if (snapshot?.delivery && !dash(snapshot.delivery)) meta.push("Доставка " + snapshot.delivery);
+  if (history?.rank) meta.push("Средняя позиция Pro за 28 дн. " + format(history.rank, 1));
+  if (history?.priceIndex && !dash(history.priceIndex)) meta.push("Индекс цен — " + history.priceIndex);
+  if (history?.stock != null) meta.push("Остаток " + format(history.stock) + " шт.");
+  if (history?.daysOut && !dash(history.daysOut)) meta.push("Дней без остатков — " + history.daysOut);
   const funnel = productFunnel(history);
   const summary = funnelSummary(funnel);
   if (summary) meta.push(summary);
   if (!history && state.goods) meta.push("По SKU нет данных в «Товары на Ozon».");
   set("own-note", meta.join(" · "));
-  show("use-own-funnel", usableRate(funnel.ctr) != null || usableRate(funnel.unitsPerVisit) != null);
+  show("use-own-funnel", !campaignIndex.get(sku) && (usableRate(funnel.ctr) != null || usableRate(funnel.unitsPerVisit) != null));
 }
 function usableRate(rate) {
   return rate != null && rate >= 0 && rate <= 1 ? rate : null;
+}
+
+function belongsToSeller(row) {
+  if (row.sku === state.ownSku || campaignIndex.has(row.sku)) return true;
+  const seller = products.get(state.ownSku)?.seller || goodsIndex.get(state.ownSku)?.seller;
+  return Boolean(seller && key(seller) === key(row.seller));
+}
+function campaignMetrics(sku = state.ownSku) {
+  const product = campaignIndex.get(sku);
+  if (!product) return null;
+  const period = state.campaign.metadata.period;
+  const combinedSales = product.sales != null && product.modelSales != null ? product.sales + product.modelSales : null;
+  return {
+    ...product,
+    ctr:ratio(product.clicks, product.impressions) ?? product.ctr,
+    cpc:ratio(product.spend, product.clicks) ?? product.cpc,
+    cr:ratio(product.units, product.clicks),
+    cpa:ratio(product.spend, product.units),
+    revenuePerUnit:ratio(product.sales, product.units),
+    directDrr:ratio(product.spend, product.sales),
+    adDrr:product.adDrr ?? ratio(product.spend, combinedSales),
+    combinedSales,
+    weeklyClicks:period && product.clicks != null ? product.clicks * 7 / period : null,
+    weeklySpend:period && product.spend != null ? product.spend * 7 / period : null,
+  };
+}
+function renderCampaign() {
+  const report = state.campaign;
+  show("campaign-panel", Boolean(report));
+  if (!report) return;
+  const {campaignId, interval, period} = report.metadata;
+  set("campaign-period", [campaignId && "Кампания № " + campaignId, interval, period && period + " дн.",
+    format(campaignIndex.size) + " SKU"].filter(Boolean).join(" · "));
+  const sum = field => {
+    if (report.total?.[field] != null) return report.total[field];
+    if (report.rows.length !== campaignIndex.size || report.rows.some(row => row[field] == null)) return null;
+    return report.rows.reduce((total, row) => total + row[field], 0);
+  };
+  const totalLine = campaignIndex.size > 1 ? [
+    "Всего по кампании", "показы " + format(sum("impressions")),
+    "клики " + format(sum("clicks")), "расход " + rub(sum("spend"), 2),
+  ].join(" · ") : "";
+  set("campaign-total", totalLine);
+  show("campaign-total", Boolean(totalLine));
+  const selected = campaignIndex.get(state.ownSku);
+  const picker = $("campaign-sku");
+  picker.innerHTML = '<option value="">Выберите SKU кампании</option>' +
+    [...campaignIndex].filter(([, row]) => row).map(([sku,row]) =>
+      '<option value="' + sku + '">' + escapeHtml(row.name) + " · " + sku + '</option>').join("");
+  setInput("campaign-sku", selected?.sku ?? "");
+  show("campaign-picker-label", !selected || campaignIndex.size > 1);
+  const matchMessage = !selected ? (state.ownSku ?
+    "Выбранный SKU " + state.ownSku + " отсутствует в строках кампании. Выберите SKU этой кампании для расчёта по факту." :
+    "Выберите SKU кампании для расчёта по его фактическим показателям.") : "";
+  show("campaign-mismatch", Boolean(matchMessage));
+  set("campaign-mismatch", matchMessage);
+  const fact = campaignMetrics();
+  if (!fact) {
+    $("campaign-facts").replaceChildren();
+    $("campaign-extra").replaceChildren();
+    set("campaign-reading", "");
+    set("campaign-check", "");
+    return;
+  }
+  const metrics = [
+    ["Расход РК", rub(fact.spend, 2), "За период отчёта"],
+    ["Рекламный CPC", rub(fact.cpc, 2), "Расход ÷ клики"],
+    ["Рекламный CTR", pct(fact.ctr), "Клики ÷ показы"],
+    ["Проданные штуки на 100 кликов", format(fact.cr == null ? null : fact.cr * 100, 2), "Выбранный SKU"],
+    ["Расход на проданную штуку", rub(fact.cpa, 2), "Расход ÷ продано по SKU"],
+  ];
+  $("campaign-facts").innerHTML = metrics.map(([label, amount, hint]) =>
+    '<div class="metric"><span>' + label + '</span><strong>' + amount + '</strong><small>' + hint + '</small></div>').join("");
+  const details = [
+    ["SKU", fact.sku], ["Показы", format(fact.impressions)], ["Клики", format(fact.clicks)],
+    ["Добавления в корзину", format(fact.carts)], ["Добавлений на 100 кликов", format(fact.carts != null && fact.clicks ? fact.carts / fact.clicks * 100 : null, 2)],
+    ["Предельная цена", rub(fact.price, 2)], ["Продано по SKU", format(fact.units)], ["Продажи по SKU", rub(fact.sales, 2)],
+    ["Продано товаров модели", format(fact.modelUnits)], ["Продажи модели", rub(fact.modelSales, 2)],
+    ["Продажи с моделями", rub(fact.combinedSales, 2)], ["ДРР в продвижении Ozon", pct(fact.adDrr)],
+    ["Общий ДРР Ozon", pct(fact.totalDrr)], ["ДРР по продажам только SKU", pct(fact.directDrr)],
+    ["Дата добавления SKU", fact.added || "—"],
+  ];
+  $("campaign-extra").innerHTML = details.map(([label, amount]) =>
+    "<div><dt>" + label + "</dt><dd>" + escapeHtml(amount) + "</dd></div>").join("");
+  const context = (state.search?.rows ?? []).find(row => row.sku === fact.sku);
+  const market = median(state.bids);
+  const reading = [
+    fact.weeklySpend != null && "Фактический темп расхода за 7 дней " + rub(fact.weeklySpend, 2),
+    "ДРР в продвижении Ozon " + pct(fact.adDrr),
+    context && "место в снимке " + (context.rank ?? "—"),
+    context && context.cpc == null && context.auction && !dash(context.auction) && context.auction,
+    market != null && "медиана ставок конкурентов в снимке " + rub(market, 2),
+  ].filter(Boolean);
+  set("campaign-reading", reading.join(" · "));
+  const checks = [];
+  if (context?.status) checks.push("Статус в снимке — " + context.status + ".");
+  if (key(context?.auction) === "не в аукционе") {
+    checks.push("Проверьте допуск SKU к аукциону по этому запросу и региону, а также настройки размещения.");
+  }
+  if (fact.clicks > 0 && fact.units === 0) {
+    checks.push("Реклама дала клики. Проверьте карточку, цену и завершение атрибуции продаж перед повышением лимита.");
+  }
+  set("campaign-check", checks.join(" "));
 }
 
 const strategyNotes = {
@@ -914,12 +1137,28 @@ const strategyNotes = {
   top:"Ozon подбирает ставки для показа на выбранных позициях поиска. Справочный ориентир Ozon — 10 000 ₽ на товар. Плановый CPC служит для прогноза.",
   order:"Ozon начисляет процент на заказы, отнесённые к продвижению. Возьмите ставку и базу для начисления из кабинета.",
 };
+function plannedTraffic(fact) {
+  const ratioInput = id => clean(value(id)) !== "";
+  const manualCr = fact && ratioInput("cr") ? ratio(nonnegative(value("cr")), 100) : readRate("cr");
+  return {
+    ctr:ratioInput("ctr") ? readRate("ctr") : fact?.ctr ?? null,
+    cr:ratioInput("cr") ? manualCr : fact?.cr ?? null,
+    price:ratioInput("price") ? positive(value("price")) : fact?.revenuePerUnit ?? null,
+  };
+}
 function renderBudget() {
   const model = value("model");
   const clicksEnabled = model !== "order";
   const cpoEnabled = model !== "click";
   const strategy = value("strategy");
   const targetStrategy = clicksEnabled && strategy === "drr";
+  const fact = clicksEnabled ? campaignMetrics() : null;
+  const paceAvailable = fact?.weeklyClicks > 0;
+  const paceOption = $("goal-type").querySelector('[value="pace"]');
+  paceOption.hidden = !paceAvailable;
+  if (clicksEnabled && !paceAvailable && value("goal-type") === "pace") setInput("goal-type", "clicks");
+  if (paceAvailable && !state.goalEdited) setInput("goal-type", "pace");
+  $("goal-type").querySelector('[value="orders"]').textContent = fact ? "Проданные штуки из рекламы" : "Заказы";
   const bothPlacement = value("placement") === "both";
   const placementConflict = clicksEnabled && ((strategy === "drr" && !bothPlacement) ||
     (strategy === "top" && bothPlacement));
@@ -928,22 +1167,37 @@ function renderBudget() {
   show("cpo-field", cpoEnabled);
   show("cpo-base-field", cpoEnabled);
   show("price-field", clicksEnabled);
+  show("buyout-field", Boolean(fact));
+  show("goal-field", value("goal-type") !== "pace");
   show("share-field", model === "both");
   $("goal-type").disabled = !clicksEnabled;
-  set("strategy-note", strategyNotes[clicksEnabled ? strategy : "order"]);
+  set("strategy-note", strategyNotes[clicksEnabled ? strategy : "order"] +
+    (fact ? " Стратегию и размещение сверьте с настройками кампании в кабинете." : ""));
 
   const items = positive(value("items"));
   const goal = positive(value("goal"));
   const formatGoal = clicksEnabled ? value("goal-type") : "orders";
-  const ctr = readRate("ctr");
-  const cr = readRate("cr");
-  const price = positive(value("price"));
+  const {ctr, cr, price} = plannedTraffic(fact);
+  const ownGoodsBuyout = goodsIndex.get(state.ownSku)?.buyout ?? null;
+  const verifiedBuyout = fact && clean(value("buyout")) ? readRate("buyout") : ownGoodsBuyout;
+  const marginLabel = fact ? "Маржа с выкупленной штуки до рекламы, ₽" : "Маржа с заказа, ₽";
+  const priceLabel = fact ? "Продажи из рекламы на штуку, ₽" : "Выручка за заказ, ₽";
+  set("margin-label", marginLabel);
+  set("margin-hint", fact ? "После себестоимости, комиссии, логистики и налогов. Учитывайте ту же базу НДС, что и у расходов." : "");
+  set("price-label", priceLabel);
+  set("cr-label", fact ? "Проданные штуки на 100 рекламных кликов" : "CR рекламы вашего товара, %");
+  set("price-hint", fact?.revenuePerUnit != null ? "Из РК " + rub(fact.revenuePerUnit, 2) + " по этому SKU." : "");
+  set("ctr-hint", fact?.ctr != null ? "Из РК " + pct(fact.ctr) : "");
+  set("cr-hint", fact?.cr != null ? "Из РК " + format(fact.cr * 100, 2) + " шт. на 100 кликов" : "");
+  set("buyout-hint", ownGoodsBuyout != null ? "Если поле пустое, оценка по всем продажам SKU за 28 дней: " + pct(ownGoodsBuyout) :
+    "Укажите долю выкупа для расчёта окупаемости.");
   const margin = number(value("margin"));
   const targetDrr = readRate("target-drr");
   const reference = referenceProduct();
   const market = reference?.cpc ?? median(state.bids);
   const isManualCpc = clean(value("cpc")) !== "";
-  const cpc = isManualCpc ? positive(value("cpc")) : market;
+  const historicalCpc = positive(fact?.cpc);
+  const cpc = isManualCpc ? positive(value("cpc")) : historicalCpc ?? market;
   const minCpc = positive(value("min-cpc"));
   const cpo = readRate("cpo");
   const cpoBase = positive(value("cpo-base"));
@@ -954,15 +1208,18 @@ function renderBudget() {
   const limits = [];
   const warnings = [];
   if (!countOk) limits.push("Укажите целое число товаров от 1 до 10 000.");
-  if (!goal || !Number.isInteger(goal) || !Number.isSafeInteger(goal)) limits.push("Укажите целую положительную цель на карточку.");
-  if (clicksEnabled && formatGoal === "orders" && !cr) limits.push("Для цели в заказах укажите рекламный CR больше 0%.");
+  if (formatGoal !== "pace" && (!goal || !Number.isInteger(goal) || !Number.isSafeInteger(goal))) limits.push("Укажите целую положительную цель на карточку.");
+  if (clicksEnabled && formatGoal === "orders" && !cr) limits.push(fact ?
+    "Для цели в штуках нужен положительный показатель продаж на 100 рекламных кликов." :
+    "Для цели в заказах укажите рекламный CR больше 0%.");
   if (clicksEnabled && formatGoal === "views" && ctr === null) limits.push("Для цели в показах укажите рекламный CTR от 0 до 100%.");
   if (clicksEnabled && cpc == null) limits.push("Введите плановую цену клика. В выбранной выдаче нет доступных ставок.");
   if (!clicksEnabled && fee == null) limits.push("Укажите ставку CPO и базу начисления.");
   if (placementConflict) limits.push(strategy === "drr" ?
     "Для «Целевого расхода» выберите «Поиск и рекомендации»." : "Для «Вывода в топ» выберите «Поиск».");
 
-  const cpcHint = isManualCpc ? "Ваша цена клика" : market == null ? "Введите цену клика из кабинета" :
+  const cpcHint = isManualCpc ? "Ваша цена клика" : historicalCpc != null ?
+    "Фактический CPC этого SKU · " + rub(historicalCpc, 2) : market == null ? "Введите цену клика из кабинета" :
     (reference?.cpc != null ? "Ставка выбранного конкурента " : "Медиана по конкурентам ") + rub(market, 2);
   set("cpc-hint", cpcHint);
 
@@ -973,7 +1230,9 @@ function renderBudget() {
   if (targetStrategy && targetDrr > 0 && targetDrr < 0.05) warnings.push("Ozon указывает минимальный целевой ДРР 5%. Проверьте доступное значение в кабинете.");
   if (targetStrategy && targetDrr && (!price || !cr)) warnings.push("Для проверки целевого ДРР нужны стоимость заказа и рекламный CR.");
   const orderCpcCap = targetStrategy && targetDrr != null && price && cr != null ? price * targetDrr * cr : null;
-  const marginCpcCap = margin != null && fee != null && cr != null ? Math.max(0, margin - fee) * cr : null;
+  const marginPerAttributed = margin == null ? null : fact ?
+    (verifiedBuyout == null ? null : margin * verifiedBuyout) : margin;
+  const marginCpcCap = marginPerAttributed != null && fee != null && cr != null ? Math.max(0, marginPerAttributed - fee) * cr : null;
   const caps = [orderCpcCap, marginCpcCap].filter(cap => cap != null);
   const effectiveCpcCap = caps.length ? Math.min(...caps) : null;
 
@@ -983,11 +1242,16 @@ function renderBudget() {
   const stat = (name, formatted) => metrics.push([name, formatted]);
   const floor = countOk ? minPerItem * items : null;
   if (clicksEnabled && floor != null) stat("Минимум Ozon для CPC", rub(floor));
+  if (fact && !cr && fact.clicks > 0) warnings.push("В РК есть клики, но нет измеримой конверсии этого SKU. Оцените продажи и карточку перед увеличением бюджета.");
+  if (fact && formatGoal === "pace" && items > 1) warnings.push("Темп рассчитан для выбранного SKU. Минимальный лимит учитывает все указанные товары.");
+  if (fact && margin != null && verifiedBuyout == null) warnings.push("Для проверки маржи укажите долю выкупа.");
+  if (fact && fact.weeklySpend != null) stat("Фактический темп расхода за 7 дней", rub(fact.weeklySpend, 2));
   if (!limits.length) {
     if (clicksEnabled) {
       const goalTotal = goal * items;
-      const clicks = Math.ceil(formatGoal === "orders" ? goalTotal / cr :
-        formatGoal === "views" ? goalTotal * ctr : goalTotal);
+      const plannedClicks = formatGoal === "pace" ? fact.weeklyClicks : formatGoal === "orders" ? goalTotal / cr :
+        formatGoal === "views" ? goalTotal * ctr : goalTotal;
+      const clicks = Math.ceil(plannedClicks);
       const spend = clicks * cpc;
       total = Math.max(floor, Math.ceil(Math.round(spend * 100) / 100));
       const orders = cr != null ? clicks * cr : null;
@@ -998,12 +1262,13 @@ function renderBudget() {
       stat("Клики для цели", format(clicks));
       if (ctr) stat("Показы для кликов", format(Math.ceil(impressions)));
       else if (formatGoal === "views") stat("Показы по цели", format(goalTotal));
-      if (orders != null) stat("Заказы по CR", format(orders, 2));
+      if (orders != null) stat(fact ? "Продажи выбранного SKU, шт." : "Заказы по CR", format(orders, 2));
+      if (fact && orders != null && verifiedBuyout != null) stat("Прогноз выкупа, шт.", format(orders * verifiedBuyout, 1));
       if (spend < total) {
         stat("Клики при полном расходе лимита", format(Math.floor(total / cpc)));
       }
       if (fee != null && cpoEnabled) {
-        stat("CPO на заказ в среднем", rub(fee, 2));
+        stat(fact ? "Сценарный CPO на проданную штуку" : "CPO на заказ в среднем", rub(fee, 2));
         if (orders != null) {
           stat("CPO для цели", rub(orders * fee, 2));
           stat("Общий расход для цели", rub(spend + orders * fee, 2));
@@ -1011,15 +1276,27 @@ function renderBudget() {
         }
       }
       if (cpcCostPerOrder != null && fee != null) {
-        stat("Стоимость заказа с рекламой", rub(cpcCostPerOrder + fee, 2));
-        if (price) stat("Прогноз общего ДРР", pct((cpcCostPerOrder + fee) / price));
+        const acquisitionCost = cpcCostPerOrder + fee;
+        stat(fact ? "Расход на проданную штуку" : "Стоимость заказа с рекламой", rub(acquisitionCost, 2));
+        if (price) stat(fact ? "Прогноз ДРР по продажам SKU" : "Прогноз общего ДРР", pct(acquisitionCost / price));
+        if (fact && verifiedBuyout > 0) stat("Маржа для безубыточности на выкуп", rub(acquisitionCost / verifiedBuyout, 2));
+        if (fact && marginPerAttributed != null && orders != null) {
+          const contribution = orders * marginPerAttributed - spend - orders * fee;
+          stat("Оценка маржи после рекламы", rub(contribution, 2));
+          stat("ROMI по SKU, оценка", pct(ratio(contribution, spend + orders * fee)));
+          if (contribution < 0) warnings.push("План даёт отрицательную маржу после рекламы. Сначала снизьте цену клика или улучшите конверсию.");
+          const roomAfterCpo = marginPerAttributed - fee;
+          if (roomAfterCpo > 0) stat("Мин. проданных шт. на 100 кликов", format(cpc / roomAfterCpo * 100, 2));
+        }
       }
       if (effectivelyExceeds(cpc, effectiveCpcCap)) warnings.push("Плановый CPC выше допустимого по указанной марже или целевому ДРР. Уточните ставку и воронку перед запуском.");
       if (effectiveCpcCap != null) stat("Допустимый средний CPC", rub(effectiveCpcCap, 2));
+      if (fact && margin == null) warnings.push("Введите маржу с выкупленной штуки, чтобы оценить окупаемость и допустимый CPC.");
       if (cpoEnabled && fee == null) warnings.push("Чтобы добавить CPO, укажите его ставку, базу заказа и долю атрибуции.");
       if (cpoEnabled && cr == null) warnings.push("Для прогноза недельного CPO укажите рекламный CR.");
       if (margin != null && cr == null) warnings.push("Для проверки маржи укажите рекламный CR.");
-      sub = "При CPC " + rub(cpc, 2) + " и лимите от " + rub(floor) + ".";
+      sub = (formatGoal === "pace" ? "Чтобы сохранить темп выбранного SKU при CPC " : "При CPC ") +
+        rub(cpc, 2) + " и лимите от " + rub(floor) + ".";
     } else {
       total = Math.ceil(goal * items * fee);
       stat("Заказы с оплатой CPO", format(goal * items));
@@ -1034,6 +1311,7 @@ function renderBudget() {
   const estimatedFunnel = ["ctr", "cr"].some(id => $(id).dataset.source === "funnel");
   set("inputs-note", clicksEnabled ? (estimatedFunnel ?
     "Для прогноза используется приближение из общей воронки. Уточните рекламные CTR и CR по кабинету." :
+    fact ? "Пустые поля берут CPC, CTR и продажи на клик из кампании. Маржа и выкуп оценены для выбранного SKU. Продажи моделей показаны отдельно." :
     "CTR определяет число показов для достижения цели. CR связывает клики с заказами. Возьмите показатели из рекламной статистики.") :
     "Цель задаётся в заказах, с которых Ozon начислит плату за продвижение.");
   $("budget-stats").innerHTML = metrics.map(([label, amount]) =>
@@ -1095,13 +1373,12 @@ function renderReference(clicksEnabled) {
   set("reference-title", ref.name + " · " + ref.sku);
   set("reference-stats", stats.join(" · "));
 
-  const ctr = readRate("ctr");
-  const cr = readRate("cr");
+  const {ctr, cr} = plannedTraffic(campaignMetrics());
   const ownCpo = value("model") === "both" ? readRate("cpo") : 0;
   const ownPrice = positive(value("cpo-base"));
   const theirCr = usableRate(funnel.unitsPerVisit);
   let result = "";
-  if (clicksEnabled && ctr > 0 && funnel.ctr > 0 && funnel.ctr <= 1 &&
+  if (clicksEnabled && ctr > 0 && ctr <= 1 && funnel.ctr > 0 && funnel.ctr <= 1 &&
       (!(ref.cpo > 0) || (ref.price && theirCr != null)) &&
       ownCpo != null && (!ownCpo || (ownPrice && cr != null))) {
     const theirFee = ref.cpo > 0 ? ref.cpo * ref.price * theirCr : 0;
@@ -1116,6 +1393,7 @@ function render() {
   renderTable();
   renderOwnSearch();
   renderOwn();
+  renderCampaign();
   renderBudget();
 }
 function downloadCsv() {
@@ -1134,7 +1412,7 @@ function downloadCsv() {
       r.rank, r.sku, r.name, r.seller, state.goods ? r.period : null, r.totals.turnover,
       percentage(r.totals.reportDrr), r.totals.spend, r.totals.spend7,
       r.price, r.cpc, r.strategy, percentage(r.cpo), r.goods?.days, r.sku === state.reference ? "Да" : "Нет",
-      r.sku === state.ownSku ? "Ваш товар" : "Конкурент", r.goods?.impressions, r.goods?.visits, r.goods?.units,
+      r.sku === state.ownSku ? "Ваш товар" : belongsToSeller(r) ? "Ваш продавец" : "Конкурент", r.goods?.impressions, r.goods?.visits, r.goods?.units,
       percentage(productFunnel(r.goods).ctr), percentage(productFunnel(r.goods).unitsPerVisit),
       r.goods?.searchImpressions, productFunnel(r.goods).recommendationImpressions,
       percentage(r.goods?.impressionOrder), percentage(r.goods?.searchCart), percentage(r.goods?.cardCart),
@@ -1158,6 +1436,9 @@ function downloadCsv() {
 }
 $("upload-search").addEventListener("change", event => loadFile("search", event.target.files[0]));
 $("upload-goods").addEventListener("change", event => loadFile("goods", event.target.files[0]));
+$("upload-campaign").addEventListener("change", event => loadFile("campaign", event.target.files[0]));
+$("campaign-sku").addEventListener("change", event => { if (event.target.value) chooseOwn(event.target.value); });
+$("remove-campaign").addEventListener("click", () => { clearCampaignReport(); rebuildProducts(); render(); });
 $("demo").addEventListener("click", loadDemo);
 $("top").addEventListener("change", render);
 $("factor").addEventListener("input", render);
@@ -1220,9 +1501,10 @@ $("strategy").addEventListener("change", () => {
   if (value("strategy") === "top") setInput("placement", "search");
   renderBudget();
 });
-for (const id of ["items","placement","cpc","min-cpc","goal-type","goal","ctr","cr","price","margin","target-drr","cpo","cpo-base","cpo-share","sufficiency","day-spend","actual-limit"]) {
+for (const id of ["items","placement","cpc","min-cpc","goal-type","goal","ctr","cr","price","margin","target-drr","cpo","cpo-base","cpo-share","buyout","sufficiency","day-spend","actual-limit"]) {
   $(id).addEventListener("input", event => {
     delete event.target.dataset.source;
+    if (id === "goal-type" || id === "goal") state.goalEdited = true;
     renderBudget();
   });
 }
